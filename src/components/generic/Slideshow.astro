@@ -11,7 +11,7 @@ const { images, captions = [], label = 'Project image' } = Astro.props;
 ---
 
 <div class='slideshow rounded-lg border-[3px] border-black bg-white card-shadow overflow-hidden' tabindex='0' aria-roledescription='carousel'>
-  <div class='relative aspect-[3/2] bg-black'>
+  <div class='stage relative aspect-[3/2] bg-black'>
     {
       images.map((src, i) => (
         <figure class='slide absolute inset-0 transition-opacity duration-500' data-active={i === 0 ? 'true' : 'false'} aria-hidden={i !== 0}>
@@ -24,7 +24,7 @@ const { images, captions = [], label = 'Project image' } = Astro.props;
     <button type='button' class='prev brutal-nav' aria-label='Previous image'>&larr;</button>
     <div class='flex-1 text-center'>
       <p class='caption poppins'>{captions[0] ?? ''}</p>
-      <div class='dots flex justify-center gap-2 mt-2'>
+      <div class='dots flex justify-center mt-1'>
         {images.map((_, i) => <button type='button' class='dot' aria-label={`Go to image ${i + 1}`} data-index={i} data-active={i === 0 ? 'true' : 'false'} />)}
       </div>
     </div>
@@ -47,15 +47,24 @@ const { images, captions = [], label = 'Project image' } = Astro.props;
     cursor: pointer;
   }
   .brutal-nav:hover { background: rgb(253 224 71); filter: drop-shadow(2px 2px 0 black); }
+  /* 2rem tap target with a small visible dot inside. */
   .dot {
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+  .dot::before {
+    content: '';
     width: 0.85rem;
     height: 0.85rem;
     border-radius: 9999px;
     border: 2px solid black;
     background: white;
-    cursor: pointer;
   }
-  .dot[data-active='true'] { background: black; }
+  .dot[data-active='true']::before { background: black; }
+  .stage { touch-action: pan-y; }
   .slideshow:focus-visible { outline: 3px solid rgb(147 197 253); outline-offset: 4px; }
 </style>
 
@@ -79,6 +88,18 @@ const { images, captions = [], label = 'Project image' } = Astro.props;
       root.querySelector('.prev')?.addEventListener('click', () => show(index - 1));
       root.querySelector('.next')?.addEventListener('click', () => show(index + 1));
       dots.forEach((d) => d.addEventListener('click', () => show(Number(d.dataset.index))));
+      // Swipe left/right on touch screens.
+      const stage = root.querySelector<HTMLElement>('.stage');
+      let startX = 0;
+      let startY = 0;
+      stage?.addEventListener('pointerdown', (e) => {
+        startX = e.clientX;
+        startY = e.clientY;
+      });
+      stage?.addEventListener('pointerup', (e) => {
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - startY)) show(index + (dx < 0 ? 1 : -1));
+      });
       root.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowLeft') show(index - 1);
         if (e.key === 'ArrowRight') show(index + 1);

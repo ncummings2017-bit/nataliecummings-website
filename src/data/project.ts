@@ -8,7 +8,7 @@ export const project = {
   // Paragraphs shown in the text box above the slideshow on the Projects page.
   description: [
     'Tell the story of this project here: what it is, what inspired it, and how it came together.',
-    'The images below walk through the project. Use the arrows (or your keyboard) to flip through them.',
+    'The images below walk through the project. Use the arrows, swipe, or your keyboard to flip through them.',
   ],
   tags: ['Handmade', 'Design'],
   // Optional captions, matched to slideshow images in order.
