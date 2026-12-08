@@ -3,6 +3,8 @@
 A fast, static personal site built with [Astro](https://astro.build) + Tailwind CSS and deployed to GitHub Pages.
 The design is based on the [Brutal](https://github.com/eliancodes/brutal) theme by Elian Van Cutsem (MIT, see `LICENSE`).
 
+> **Updating the site?** See [GUIDE.md](GUIDE.md) for adding images, editing text, and setting up a custom domain, all from the browser.
+
 ## Customize
 
 | What | Where |
@@ -46,12 +48,7 @@ The workflow auto-detects the correct URL, so it works whether the repo is:
 
 ## Custom domain
 
-1. **Settings → Pages → Custom domain**: enter `yourdomain.com`.
-2. At your DNS provider:
-   - `A` records for `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `CNAME` `www` → `<owner>.github.io`
-3. Re-run the deploy workflow (Actions tab → Run workflow) so links use the new domain.
-4. Tick **Enforce HTTPS** once available.
+See [GUIDE.md → Using your own domain name](GUIDE.md#using-your-own-domain-name).
 
 ## Security
 
