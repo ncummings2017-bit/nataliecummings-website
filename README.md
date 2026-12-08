@@ -1,5 +1,7 @@
 # Personal Website
 
+Live at **[nataliecummingsauthor.com](https://nataliecummingsauthor.com)**.
+
 A fast, static personal site built with [Astro](https://astro.build) + Tailwind CSS and deployed to GitHub Pages.
 The design is based on the [Brutal](https://github.com/eliancodes/brutal) theme by Elian Van Cutsem (MIT, see `LICENSE`).
 
