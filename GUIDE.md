@@ -72,7 +72,7 @@ A third-party host is only worth it for very large collections (thousands of pho
 - **Order:** images appear in file-name order, so name them `01-garden.jpg`, `02-table.jpg`, and so on.
 - **Formats:** use JPG, PNG, WebP, AVIF or GIF. iPhone **HEIC** photos aren't supported. Set **Settings → Camera → Formats → Most Compatible** on the phone, or export/share the photo as JPG first.
 - **Size:** phone photos as they come are fine. Keep each file under about 20 MB. GitHub's hard limit is 100 MB per file.
-- **Shape:** the slideshow frame is 3:2 (landscape). Other shapes are shown in full with black bars, never cropped.
+- **Shape:** the slideshow frame is 4:5 portrait, the same as an Instagram post (1080 × 1350). Other shapes are shown in full with black bars, never cropped. Visitors can tap or click an image to view it full screen.
 
 ---
 

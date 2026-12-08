@@ -16,7 +16,7 @@ const [cover] = projectImages(project.id);
   <div class='flex flex-col h-full gap-3'>
     {
       cover && (
-        <a href={url(`projects/${project.id}/`)} tabindex='-1' aria-hidden='true' class='block -mx-1 mb-2 aspect-[3/2] overflow-hidden rounded border-2 border-black bg-black'>
+        <a href={url(`projects/${project.id}/`)} tabindex='-1' aria-hidden='true' class='block -mx-1 mb-2 aspect-[4/5] overflow-hidden rounded border-2 border-black bg-black'>
           <Image src={cover} alt='' width={640} class='h-full w-full object-cover' />
         </a>
       )
