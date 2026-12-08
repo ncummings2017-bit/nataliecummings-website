@@ -1,0 +1,111 @@
+---
+// Unlisted reading page: reached only from the "Read First Chapter" button.
+// It's left out of the sitemap and marked noindex for search engines.
+// The text is split into pages wherever a line reads [page break]; page 1 is
+// /projects/first-chapter/, page 2 is /projects/first-chapter/2/, and so on.
+import { createMarkdownProcessor } from '@astrojs/markdown-remark';
+import * as chapter from '@data/first-chapter.md';
+import { project } from '@data/project';
+import { site } from '@data/site';
+import { Button } from '@eliancodes/brutal-ui';
+import Layout from '@layouts/Default.astro';
+import { url } from '@utils/url';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths = (async () => {
+  const parts = chapter
+    .rawContent()
+    .split(/^[ \t]*\[page break\][ \t]*$/im)
+    .filter((part) => part.trim());
+  const pages = parts.length ? parts : [''];
+  const markdown = await createMarkdownProcessor();
+  const html = await Promise.all(pages.map(async (part) => (await markdown.render(part)).code));
+  return html.map((body, i) => ({
+    params: { page: i === 0 ? undefined : String(i + 1) },
+    props: { body, current: i + 1, total: html.length },
+  }));
+}) satisfies GetStaticPaths;
+
+const { body, current, total } = Astro.props;
+const { title, subtitle } = chapter.frontmatter as { title: string; subtitle?: string };
+const pageUrl = (n: number) => url(n === 1 ? 'projects/first-chapter/' : `projects/first-chapter/${n}/`);
+---
+
+<Layout title={total > 1 ? `${title} (page ${current} of ${total})` : title} description={`${title} by ${site.name}.`} pageTitle={project.title} noindex>
+  <main class='bg-blue-theme p-4 md:p-6 flex-1'>
+    <article class='max-w-3xl mx-auto bg-white border-[3px] border-black rounded-lg card-shadow px-6 py-10 md:px-16 md:py-14'>
+      <a href={url('projects/')} class='poppins text-sm hover:underline'>&larr; Back to {project.title}</a>
+      {
+        current === 1 ? (
+          <header class='mt-8 mb-10 text-center'>
+            <h2 class='dm-serif text-4xl md:text-6xl'>{title}</h2>
+            {subtitle && <p class='mt-3 sanchez text-lg'>{subtitle}</p>}
+          </header>
+        ) : (
+          <p class='mt-8 mb-10 text-center dm-serif text-2xl'>{title}</p>
+        )
+      }
+      <div class='chapter prose prose-lg max-w-none' set:html={body} />
+      {
+        total > 1 && (
+          <nav class='mt-12 flex flex-wrap items-center justify-between gap-4' aria-label='Chapter pages'>
+            <div class='min-w-28'>
+              {current > 1 && (
+                <Button href={pageUrl(current - 1)} color='white'>
+                  &larr; Previous
+                </Button>
+              )}
+            </div>
+            <span class='sanchez' aria-current='page'>
+              Page {current} of {total}
+            </span>
+            <div class='min-w-28 flex justify-end'>
+              {current < total && (
+                <Button href={pageUrl(current + 1)} color='rgb(253 224 71)'>
+                  Next &rarr;
+                </Button>
+              )}
+            </div>
+          </nav>
+        )
+      }
+      <p class='mt-12 text-center'>
+        <a href={url('projects/')} class='poppins text-sm hover:underline'>&larr; Back to {project.title}</a>
+      </p>
+    </article>
+  </main>
+</Layout>
+
+<style>
+  .chapter {
+    font-family: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
+    line-height: 1.8;
+    color: black;
+  }
+  .chapter :global(h2),
+  .chapter :global(h3) {
+    font-family: 'DM Serif Text', serif;
+    font-weight: normal;
+    color: black;
+  }
+  .chapter :global(blockquote) {
+    border-left-color: black;
+    font-style: italic;
+  }
+  /* Scene breaks (* * *) render as a centred ornament instead of a line. */
+  .chapter :global(hr) {
+    border: 0;
+    height: auto;
+    overflow: visible;
+    text-align: center;
+    margin: 2.5em 0;
+  }
+  .chapter :global(hr)::after {
+    content: '* * *';
+    display: block;
+    letter-spacing: 1em;
+  }
+  .chapter :global(li)::marker {
+    color: black;
+  }
+</style>

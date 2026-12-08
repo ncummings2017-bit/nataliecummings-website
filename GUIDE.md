@@ -57,6 +57,29 @@ Blog posts come from Substack automatically: new posts appear within a day thank
 
 ---
 
+## Editing the first chapter
+
+The **Read First Chapter** button on the Projects page opens the chapter. Its text lives in `src/data/first-chapter.md`; edit it with the ✏️ pencil like any other file.
+
+The block between the two `---` lines at the top sets the title and subtitle. Everything below it is the chapter, written in Markdown:
+
+| You type | You get |
+|---|---|
+| A blank line between paragraphs | A new paragraph |
+| `*words*` | *italics* |
+| `**words**` | **bold** |
+| `## Heading` | A heading inside the chapter |
+| `> words` at the start of a line | An indented quote or letter |
+| `* * *` on its own line | A centred scene break |
+| `- item` on each line | A bulleted list |
+| `[page break]` on its own line | Starts a new page, with Previous/Next buttons and "Page 2 of 5" |
+
+Page 1 is at `/projects/first-chapter/`, page 2 at `/projects/first-chapter/2/`, and so on. With no page breaks, the chapter is one scrolling page.
+
+The pages are **unlisted**: they aren't in the menu, the sitemap, or search results. They aren't private, though; anyone with the link can read them.
+
+---
+
 ## Using your own domain name
 
 Once this is set up, the site lives at `https://yourdomain.com/` instead of `https://ncummings2017-bit.github.io/nataliecummings-website/`. The repo name disappears from the address, and every link on the site updates automatically.

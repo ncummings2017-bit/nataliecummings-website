@@ -12,6 +12,10 @@ You can format text with **bold**, *italics*, or ***both***. A single line break
 
 > Quotes, letters, or epigraphs can be set apart with a > at the start of the line.
 
+To start a new page, put [page break] on a line by itself. Readers get Previous and Next buttons.
+
+[page break]
+
 Use three asterisks on their own line for a scene break:
 
 * * *
