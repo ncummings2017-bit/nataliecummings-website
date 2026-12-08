@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#8a3b2e"/><text x="32" y="45" text-anchor="middle" font-family="Georgia, serif" font-size="38" fill="#fbf8f2">❦</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect x="4" y="4" width="26" height="26" rx="4" fill="#000"/>
+  <rect x="1.5" y="1.5" width="26" height="26" rx="4" fill="#f9a8d4" stroke="#000" stroke-width="3"/>
+  <text x="14.5" y="22" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="17" text-anchor="middle" fill="#000">N</text>
+</svg>

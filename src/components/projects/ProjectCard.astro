@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { Button, Card, Pill } from '@eliancodes/brutal-ui';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, description, year, tags, links, image } = project.data;
+---
+
+<Card color='white'>
+  <div class='flex flex-col h-full gap-3'>
+    {
+      image && (
+        <div class='h-48 rounded-lg border-[3px] border-black overflow-hidden'>
+          <Image src={image} alt='' width={800} height={400} class='h-full w-full object-cover' />
+        </div>
+      )
+    }
+    <div class='flex justify-between items-baseline gap-2'>
+      <h3 class='dm-serif text-2xl md:text-3xl'>{title}</h3>
+      {year && <span class='sanchez text-sm'>{year}</span>}
+    </div>
+    <p class='poppins flex-1'>{description}</p>
+    {
+      tags.length > 0 && (
+        <ul class='flex flex-wrap gap-3 mt-2'>
+          {tags.map((tag) => (
+            <li class='sanchez'>
+              <Pill>{tag}</Pill>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    {
+      links.length > 0 && (
+        <div class='flex flex-wrap justify-end gap-4 mt-4'>
+          {links.map((link) => (
+            <Button href={link.url} target='_blank' rel='noopener'>
+              {link.label} &rarr;
+            </Button>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</Card>

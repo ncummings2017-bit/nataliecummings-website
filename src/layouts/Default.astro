@@ -1,0 +1,27 @@
+---
+import BaseFooter from '@components/layout/BaseFooter.astro';
+import BaseHead from '@components/layout/BaseHead.astro';
+import BaseNavigation from '@components/layout/BaseNavigation.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  classList?: string;
+  pageTitle?: string;
+}
+
+const { title, description, classList, pageTitle } = Astro.props;
+---
+
+<html lang='en' class='h-full'>
+  <BaseHead title={title} description={description} />
+
+  <body class:list={['min-h-full flex flex-col', classList]}>
+    <BaseNavigation pageTitle={pageTitle ?? title} />
+    <div class='flex-1 flex flex-col'>
+      <slot />
+    </div>
+    <BaseFooter backToTop />
+  </body>
+</html>

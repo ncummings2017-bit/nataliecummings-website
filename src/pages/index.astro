@@ -1,60 +1,99 @@
 ---
-import { getCollection } from 'astro:content';
-import Layout from '../layouts/Layout.astro';
-import WritingCard from '../components/WritingCard.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import { site } from '../data/site';
+import SectionHeader from '@components/generic/SectionHeader.astro';
+import SocialIcon from '@components/generic/SocialIcon.astro';
+import ProjectCard from '@components/projects/ProjectCard.astro';
+import WritingList from '@components/writing/WritingList.astro';
+import { site } from '@data/site';
+import { Button, Card, Pill } from '@eliancodes/brutal-ui';
+import Layout from '@layouts/Default.astro';
+import { getProjects, getWriting } from '@utils/content';
+import { url } from '@utils/url';
 
-const byOrder = (a: { order: number }, b: { order: number }) => a.order - b.order;
-const writing = (await getCollection('writing', ({ data }) => !data.draft)).map((e) => e.data).sort(byOrder);
-const projects = (await getCollection('projects', ({ data }) => !data.draft)).map((e) => e.data).sort(byOrder);
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const initials = site.name.split(/\s+/).map((p) => p[0]).join('').slice(0, 2).toUpperCase();
+const writing = (await getWriting()).slice(0, 3);
+const projects = (await getProjects()).slice(0, 3);
 ---
-<Layout>
-  <section class="hero container">
-    <p class="kicker">{site.roles.join(' · ')}</p>
-    <h1>{site.name}</h1>
-    <p class="tagline">{site.tagline}</p>
-    <div class="actions center">
-      {writing.length > 0 && <a class="btn primary" href="#writing">Read my writing</a>}
-      {projects.length > 0 && <a class="btn" href="#projects">See projects</a>}
-    </div>
-  </section>
 
-  {writing.length > 0 && (
-    <section id="writing" class="container section">
-      <h2 class="section-title">Writing</h2>
-      <div class="books">{writing.map((item) => <WritingCard item={item} />)}</div>
+<Layout title='Home' pageTitle={`${site.name} | Home`} description={site.description}>
+  <main class='bg-pink-theme p-6 flex-1'>
+    <section id='intro' class='grid md:grid-cols-8 gap-8 mt-4'>
+      <h2 class='hidden'>Introduction</h2>
+      <div class='md:col-span-5'>
+        <Card color='rgb(253 224 71)'>
+          <div class='flex flex-col justify-between items-start gap-6 p-2'>
+            <p class='mt-2 outfit text-3xl md:text-5xl lg:text-7xl'>
+              Hi, I'm {site.name.split(' ')[0]}.
+            </p>
+            <p class='outfit text-xl md:text-3xl lg:text-4xl'>{site.headline}</p>
+            <div class='flex flex-wrap gap-4 mt-2'>
+              <Button href={url('writing/')}>Read my writing &rarr;</Button>
+              <Button href={url('projects/')}>See my projects &rarr;</Button>
+            </div>
+          </div>
+        </Card>
+      </div>
+      <div class='md:col-span-3 flex flex-col gap-8'>
+        <Card color='rgb(134 239 172)'>
+          <h2 class='text-2xl md:text-4xl mb-6 dm-serif'>What I do</h2>
+          <ul class='flex gap-4 flex-wrap'>
+            {
+              site.roles.map((role) => (
+                <li class='sanchez text-lg'>
+                  <Pill>{role}</Pill>
+                </li>
+              ))
+            }
+          </ul>
+        </Card>
+        <Card color='rgb(216 180 254)'>
+          <h2 class='text-2xl md:text-4xl mb-6 dm-serif'>Find me on</h2>
+          <ul class='flex gap-6 flex-wrap'>
+            {
+              site.socials.map((social) => (
+                <li>
+                  <a
+                    href={social.url}
+                    target='_blank'
+                    rel='noopener'
+                    title={social.name}
+                    class='flex items-center gap-2 poppins hover:underline'
+                  >
+                    <SocialIcon icon={social.icon} class='h-6 w-6' />
+                    {social.name}
+                  </a>
+                </li>
+              ))
+            }
+            <li>
+              <a
+                href={`mailto:${site.email}`}
+                title='Email'
+                class='flex items-center gap-2 poppins hover:underline'
+              >
+                <SocialIcon icon='mail' class='h-6 w-6' />
+                Email
+              </a>
+            </li>
+          </ul>
+        </Card>
+      </div>
     </section>
-  )}
 
-  {projects.length > 0 && (
-    <section id="projects" class="container section">
-      <h2 class="section-title">Projects</h2>
-      <div class="projects">{projects.map((item) => <ProjectCard item={item} />)}</div>
+    <section id='writing' class='mt-12'>
+      <SectionHeader title='Recent writing' href={url('writing/')} linkText='All writing' />
+      <WritingList entries={writing} />
     </section>
-  )}
 
-  <section id="about" class="container section about">
-    <div class="portrait">
-      {site.photo ? <img src={`${base}${site.photo}`} alt={`Portrait of ${site.name}`} /> : <span>{initials}</span>}
-    </div>
-    <div>
-      <h2 class="section-title">About</h2>
-      {site.bio.map((p, i) => <p class:list={{ lede: i === 0 }}>{p}</p>)}
-      {site.resume && (
-        <p><a class="btn" href={`${base}${site.resume}`} target="_blank" rel="noopener">Download résumé</a></p>
-      )}
-    </div>
-  </section>
-
-  <section id="contact" class="container section contact-section">
-    <h2 class="section-title">Contact</h2>
-    <p class="contact-intro">The best way to reach me is by email.</p>
-    <p><a class="contact-email" href={`mailto:${site.email}`}>{site.email}</a></p>
-    <div class="actions center">
-      {site.links.map((l) => <a class="btn" href={l.url} target="_blank" rel="noopener">{l.label}</a>)}
-    </div>
-  </section>
+    <section id='projects' class='mt-16 mb-8'>
+      <SectionHeader title='Projects' href={url('projects/')} linkText='All projects' />
+      <ul class='grid md:grid-cols-2 lg:grid-cols-3 gap-8'>
+        {
+          projects.map((project) => (
+            <li class='[&>div]:h-full'>
+              <ProjectCard project={project} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </main>
 </Layout>

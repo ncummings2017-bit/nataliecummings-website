@@ -1,0 +1,24 @@
+---
+import SectionHeader from '@components/generic/SectionHeader.astro';
+import ProjectCard from '@components/projects/ProjectCard.astro';
+import { site } from '@data/site';
+import Layout from '@layouts/Default.astro';
+import { getProjects } from '@utils/content';
+
+const projects = await getProjects();
+---
+
+<Layout title='Projects' description={`Projects built by ${site.name}.`}>
+  <main class='bg-blue-theme p-6 flex-1'>
+    <SectionHeader title='Projects' />
+    <ul class='grid md:grid-cols-2 lg:grid-cols-3 gap-8'>
+      {
+        projects.map((project) => (
+          <li class='[&>div]:h-full'>
+            <ProjectCard project={project} />
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</Layout>

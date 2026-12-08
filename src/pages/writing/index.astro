@@ -1,0 +1,32 @@
+---
+import SectionHeader from '@components/generic/SectionHeader.astro';
+import WritingList from '@components/writing/WritingList.astro';
+import { site } from '@data/site';
+import { Pill } from '@eliancodes/brutal-ui';
+import Layout from '@layouts/Default.astro';
+import { getWriting, tagSlug } from '@utils/content';
+import { url } from '@utils/url';
+
+const entries = await getWriting();
+const tags = [...new Set(entries.flatMap((e) => e.data.tags))].sort();
+---
+
+<Layout title='Writing' description={`Stories, essays, and poems by ${site.name}.`}>
+  <main class='bg-green-theme p-6 flex-1'>
+    <SectionHeader title='Writing' href={url('feed.xml')} linkText='RSS feed' />
+    {
+      tags.length > 0 && (
+        <ul class='flex flex-wrap gap-3 mb-10'>
+          {tags.map((tag) => (
+            <li>
+              <a class='sanchez' href={url(`writing/tags/${tagSlug(tag)}/`)}>
+                <Pill>{tag}</Pill>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    <WritingList entries={entries} />
+  </main>
+</Layout>

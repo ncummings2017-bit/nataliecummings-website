@@ -1,0 +1,16 @@
+---
+import { Button } from '@eliancodes/brutal-ui';
+
+interface Props {
+  title: string;
+  href?: string;
+  linkText?: string;
+}
+
+const { title, href, linkText = 'See all' } = Astro.props;
+---
+
+<div class='flex flex-wrap gap-4 justify-between items-start mb-8'>
+  <h2 class='text-3xl md:text-5xl lg:text-6xl dm-serif'>{title}</h2>
+  {href && <Button href={href}>{linkText} &rarr;</Button>}
+</div>

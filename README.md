@@ -1,23 +1,26 @@
 # Personal Website
 
-A fast, static personal site built with [Astro](https://astro.build) and deployed to GitHub Pages.
+A fast, static personal site built with [Astro](https://astro.build) + Tailwind CSS and deployed to GitHub Pages.
+The design is based on the [Brutal](https://github.com/eliancodes/brutal) theme by Elian Van Cutsem (MIT, see `LICENSE`).
 
 ## Customize
 
 | What | Where |
 |---|---|
-| Name, roles, tagline, bio, email, social links | `src/data/site.ts` |
-| Written works (one Markdown file each) | `src/content/writing/*.md` |
-| Projects (one Markdown file each) | `src/content/projects/*.md` |
-| Photo / résumé | Drop `photo.jpg` / `resume.pdf` in `public/` and set them in `site.ts` |
-| Covers for written works | Drop images in `public/covers/` and set `cover: covers/<file>.jpg` (otherwise a styled placeholder cover is drawn using `color`) |
-| Colors & fonts | `src/styles/global.css` (CSS variables at the top) |
+| Name, roles, headline, bio, interests, email, social links | `src/data/site.ts` |
+| Written works (one Markdown file each) | `src/data/writing/*.md` |
+| Projects (one Markdown file each) | `src/data/projects/*.md` |
+| Images for writing/projects | Put them in `src/assets/` and reference them relatively, e.g. `image: ../../assets/cover.jpg` |
+| Page background colors, fonts, scrollbar | `src/styles/global.css` (`bg-*-theme` classes) and the `<main class=...>` of each page in `src/pages/` |
+| Favicon | `public/favicon.svg` |
 
-**Writing** front matter: `title`, `year`, `description`, optional `subtitle`, `type` (Novel, Essay…), `cover`, `color`, `links` (list of `{ label, url }`), `order`, `draft: true` (hide).
+**Writing** front matter: `title`, `description`, `pubDate` (YYYY-MM-DD), optional `type` (Short Story, Essay, Poem…), `tags`, `image`, `draft: true` (hidden on the live site).
+Each piece gets its own page at `/writing/<file-name>/`, tag pages at `/writing/tags/<tag>/`, and an RSS feed at `/feed.xml`.
 
-**Projects** front matter: `title`, `description`, optional `year`, `tags`, `links`, `order`, `draft: true`.
+**Projects** front matter: `title`, `description`, optional `year`, `tags`, `links` (list of `{ label, url }`), `image`, `order`, `draft: true`.
 
-A section is hidden automatically if it has no entries.
+To add a new page (e.g. `/main-page`), create `src/pages/main-page.astro` using `@layouts/Default.astro`.
+Always build internal links with the `url()` helper from `@utils/url` so they work both on `github.io/<repo>/` and on a custom domain.
 
 ## Run locally
 
