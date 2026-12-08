@@ -5,18 +5,22 @@ export const site = {
   name: 'Natalie Cummings',
   // Short descriptors shown on the home page.
   roles: ['Writer', 'Maker'],
-  headline: 'I write stories and share the things I make.',
-  description: 'Personal website of Natalie Cummings: stories, blogs, and the things I make.',
+  headline: 'When I'm not holding down the fort in corporate America, I like to write, craft, & travel.',
+  description: 'Personal website of Natalie Cummings: information about my novels & a second home for my blog posts.',
   email: 'hello@example.com',
   // Blog posts on the site are pulled from this Substack's RSS feed at build time.
   substack: 'https://monthlie.substack.com',
   bio: [
-    'Hello! I’m Natalie. I write stories and love making things.',
-    'This site collects my blog posts, the projects I’ve made, and a few notes about who I am.',
+    'Nice to meet you!  I'm Natalie.  I write stories about falling in love, because more often than not, I think loving others is kind of the whole point.',
+    'Two truths and a lie:',
+    '1. I competed in the National Spelling Bee',
+    '2. I practiced gymnastics for 10 years',
+    '3. I have snorkeled with wild seals',
+    'Answer is on the last page of the slideshow below :)',
   ],
   // Optional captions for the About page slideshow (images live in src/assets/about/).
   aboutCaptions: ['Placeholder image 1', 'Placeholder image 2', 'Placeholder image 3'],
-  interests: ['Fiction', 'Essays', 'Design', 'Books', 'Coffee'],
+  interests: ['Travel', 'Baking', 'Crochet', 'Painting', 'Music'],
   socials: [
     { name: 'Substack', url: 'https://monthlie.substack.com', icon: 'substack' },
     { name: 'Instagram', url: 'https://instagram.com/your-handle', icon: 'instagram' },
