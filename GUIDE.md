@@ -6,6 +6,7 @@ Want to preview changes on your own computer first, or update the project's pack
 
 - [Adding images](#adding-images)
 - [Editing text](#editing-text)
+- [Editing the first chapter](#editing-the-first-chapter)
 - [Using your own domain name](#using-your-own-domain-name)
 
 ---

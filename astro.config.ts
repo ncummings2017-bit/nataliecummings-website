@@ -24,7 +24,8 @@ export default defineConfig({
   site: process.env.SITE || 'http://localhost:4321',
   base: process.env.BASE || '/',
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  // Unlisted pages are kept out of the sitemap.
+  integrations: [sitemap({ filter: (page) => !page.includes('/projects/first-chapter') })],
   // Content-Security-Policy <meta> tag (GitHub Pages can't send headers).
   // Astro hashes its own scripts/styles; images may only come from this site
   // and Substack's CDN.

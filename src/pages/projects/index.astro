@@ -2,8 +2,9 @@
 import Slideshow from '@components/generic/Slideshow.astro';
 import { project } from '@data/project';
 import { site } from '@data/site';
-import { Card, Pill } from '@eliancodes/brutal-ui';
+import { Button, Card, Pill } from '@eliancodes/brutal-ui';
 import Layout from '@layouts/Default.astro';
+import { url } from '@utils/url';
 
 const modules = import.meta.glob<{ default: ImageMetadata }>(
   '../../assets/projects/*.{jpg,jpeg,png,webp,avif,gif,svg}',
@@ -27,6 +28,9 @@ const images = Object.keys(modules)
           <ul class='flex flex-wrap gap-3'>
             {project.tags.map((tag) => <li class='sanchez'><Pill>{tag}</Pill></li>)}
           </ul>
+          <div class='mt-2'>
+            <Button href={url('projects/first-chapter/')} color='rgb(253 224 71)'>Read First Chapter</Button>
+          </div>
         </div>
       </Card>
       {images.length > 0 && <Slideshow images={images} captions={project.captions} />}

@@ -1,0 +1,63 @@
+---
+// Unlisted reading page: reached only from the "Read First Chapter" button.
+// It's left out of the sitemap and marked noindex for search engines.
+import { Content, frontmatter } from '@data/first-chapter.md';
+import { project } from '@data/project';
+import { site } from '@data/site';
+import Layout from '@layouts/Default.astro';
+import { url } from '@utils/url';
+
+const { title, subtitle } = frontmatter as { title: string; subtitle?: string };
+---
+
+<Layout title={title} description={`${title} by ${site.name}.`} pageTitle={project.title} noindex>
+  <main class='bg-blue-theme p-4 md:p-6 flex-1'>
+    <article class='max-w-3xl mx-auto bg-white border-[3px] border-black rounded-lg card-shadow px-6 py-10 md:px-16 md:py-14'>
+      <a href={url('projects/')} class='poppins text-sm hover:underline'>&larr; Back to {project.title}</a>
+      <header class='mt-8 mb-10 text-center'>
+        <h2 class='dm-serif text-4xl md:text-6xl'>{title}</h2>
+        {subtitle && <p class='mt-3 sanchez text-lg'>{subtitle}</p>}
+      </header>
+      <div class='chapter prose prose-lg max-w-none'>
+        <Content />
+      </div>
+      <p class='mt-12 text-center'>
+        <a href={url('projects/')} class='poppins text-sm hover:underline'>&larr; Back to {project.title}</a>
+      </p>
+    </article>
+  </main>
+</Layout>
+
+<style>
+  .chapter {
+    font-family: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
+    line-height: 1.8;
+    color: black;
+  }
+  .chapter :global(h2),
+  .chapter :global(h3) {
+    font-family: 'DM Serif Text', serif;
+    font-weight: normal;
+    color: black;
+  }
+  .chapter :global(blockquote) {
+    border-left-color: black;
+    font-style: italic;
+  }
+  /* Scene breaks (* * *) render as a centred ornament instead of a line. */
+  .chapter :global(hr) {
+    border: 0;
+    height: auto;
+    overflow: visible;
+    text-align: center;
+    margin: 2.5em 0;
+  }
+  .chapter :global(hr)::after {
+    content: '* * *';
+    display: block;
+    letter-spacing: 1em;
+  }
+  .chapter :global(li)::marker {
+    color: black;
+  }
+</style>

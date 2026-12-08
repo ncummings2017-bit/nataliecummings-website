@@ -9,13 +9,15 @@ interface Props {
   description: string;
   classList?: string;
   pageTitle?: string;
+  /** Hide this page from search engines. */
+  noindex?: boolean;
 }
 
-const { title, description, classList, pageTitle } = Astro.props;
+const { title, description, classList, pageTitle, noindex } = Astro.props;
 ---
 
 <html lang='en' class='h-full'>
-  <BaseHead title={title} description={description} />
+  <BaseHead title={title} description={description} noindex={noindex} />
 
   <body class:list={['min-h-full flex flex-col', classList]}>
     <BaseNavigation pageTitle={pageTitle ?? title} />
