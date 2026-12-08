@@ -1,0 +1,49 @@
+---
+import BlogList from '@components/blogs/BlogList.astro';
+import SectionHeader from '@components/generic/SectionHeader.astro';
+import { site } from '@data/site';
+import { Button } from '@eliancodes/brutal-ui';
+import Layout from '@layouts/Default.astro';
+import { getBlogPosts } from '@utils/substack';
+import { url } from '@utils/url';
+import type { GetStaticPaths, Page } from 'astro';
+import type { BlogPost } from '@utils/substack';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  return paginate(await getBlogPosts(), { pageSize: 9 });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props as { page: Page<BlogPost> };
+const pageUrl = (n: number) => url(n === 1 ? 'blogs/' : `blogs/${n}/`);
+---
+
+<Layout
+  title={page.currentPage > 1 ? `Blogs (page ${page.currentPage})` : 'Blogs'}
+  description={`Blog posts by ${site.name}.`}
+>
+  <main class='bg-green-theme p-6 flex-1'>
+    <SectionHeader title='Blogs' href={site.substack} linkText='Subscribe on Substack' />
+    <BlogList posts={page.data} />
+    {
+      page.total > 0 && (
+        <nav aria-label='Blog pages' class='mt-10 flex flex-wrap items-center justify-between gap-4'>
+          <div>{page.url.prev && <Button href={pageUrl(page.currentPage - 1)}>&larr; Newer</Button>}</div>
+          {page.lastPage > 1 && (
+            <p class='sanchez'>
+              Page {page.currentPage} of {page.lastPage}
+            </p>
+          )}
+          <div>
+            {page.url.next ? (
+              <Button href={pageUrl(page.currentPage + 1)}>Older &rarr;</Button>
+            ) : (
+              <Button href={`${site.substack.replace(/\/$/, '')}/archive`} target='_blank' rel='noopener'>
+                More on Substack &rarr;
+              </Button>
+            )}
+          </div>
+        </nav>
+      )
+    }
+  </main>
+</Layout>
