@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import WritingCard from '../components/WritingCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { site } from '../data/site';
+
+const byOrder = (a: { order: number }, b: { order: number }) => a.order - b.order;
+const writing = (await getCollection('writing', ({ data }) => !data.draft)).map((e) => e.data).sort(byOrder);
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).map((e) => e.data).sort(byOrder);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const initials = site.name.split(/\s+/).map((p) => p[0]).join('').slice(0, 2).toUpperCase();
+---
+<Layout>
+  <section class="hero container">
+    <p class="kicker">{site.roles.join(' · ')}</p>
+    <h1>{site.name}</h1>
+    <p class="tagline">{site.tagline}</p>
+    <div class="actions center">
+      {writing.length > 0 && <a class="btn primary" href="#writing">Read my writing</a>}
+      {projects.length > 0 && <a class="btn" href="#projects">See projects</a>}
+    </div>
+  </section>
+
+  {writing.length > 0 && (
+    <section id="writing" class="container section">
+      <h2 class="section-title">Writing</h2>
+      <div class="books">{writing.map((item) => <WritingCard item={item} />)}</div>
+    </section>
+  )}
+
+  {projects.length > 0 && (
+    <section id="projects" class="container section">
+      <h2 class="section-title">Projects</h2>
+      <div class="projects">{projects.map((item) => <ProjectCard item={item} />)}</div>
+    </section>
+  )}
+
+  <section id="about" class="container section about">
+    <div class="portrait">
+      {site.photo ? <img src={`${base}${site.photo}`} alt={`Portrait of ${site.name}`} /> : <span>{initials}</span>}
+    </div>
+    <div>
+      <h2 class="section-title">About</h2>
+      {site.bio.map((p, i) => <p class:list={{ lede: i === 0 }}>{p}</p>)}
+      {site.resume && (
+        <p><a class="btn" href={`${base}${site.resume}`} target="_blank" rel="noopener">Download résumé</a></p>
+      )}
+    </div>
+  </section>
+
+  <section id="contact" class="container section contact-section">
+    <h2 class="section-title">Contact</h2>
+    <p class="contact-intro">The best way to reach me is by email.</p>
+    <p><a class="contact-email" href={`mailto:${site.email}`}>{site.email}</a></p>
+    <div class="actions center">
+      {site.links.map((l) => <a class="btn" href={l.url} target="_blank" rel="noopener">{l.label}</a>)}
+    </div>
+  </section>
+</Layout>

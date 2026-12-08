@@ -1,0 +1,13 @@
+---
+interface Props { item: any }
+const { item } = Astro.props;
+---
+<article class="project">
+  {item.year && <p class="kicker">{item.year}</p>}
+  <h3>{item.title}</h3>
+  <p class="project-desc">{item.description}</p>
+  {item.tags.length > 0 && <ul class="tags">{item.tags.map((t: string) => <li>{t}</li>)}</ul>}
+  {item.links.length > 0 && (
+    <p class="item-links">{item.links.map((l: any) => <a href={l.url} target="_blank" rel="noopener">{l.label}</a>)}</p>
+  )}
+</article>

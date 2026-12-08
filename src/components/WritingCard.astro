@@ -1,0 +1,17 @@
+---
+import BookCover from './BookCover.astro';
+import { site } from '../data/site';
+interface Props { item: any }
+const { item } = Astro.props;
+---
+<article class="book">
+  <BookCover {...item} author={site.name} />
+  <div class="book-meta">
+    <p class="kicker">{[item.type, item.year].filter(Boolean).join(' · ')}</p>
+    <h3>{item.title}</h3>
+    <p class="book-desc">{item.description}</p>
+    {item.links.length > 0 && (
+      <p class="item-links">{item.links.map((l: any) => <a href={l.url} target="_blank" rel="noopener">{l.label}</a>)}</p>
+    )}
+  </div>
+</article>

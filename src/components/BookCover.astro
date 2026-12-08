@@ -1,0 +1,17 @@
+---
+interface Props { title: string; subtitle?: string; author: string; cover?: string; color: string; }
+const { title, subtitle, author, cover, color } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<div class="cover" style={`--cover:${color}`}>
+  {cover ? (
+    <img src={`${base}${cover}`} alt={`Cover of ${title}`} loading="lazy" />
+  ) : (
+    <div class="cover-placeholder" aria-label={`Cover of ${title}`}>
+      <span class="cover-title">{title}</span>
+      {subtitle && <span class="cover-sub">{subtitle}</span>}
+      <span class="cover-rule"></span>
+      <span class="cover-author">{author}</span>
+    </div>
+  )}
+</div>
