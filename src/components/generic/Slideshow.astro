@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  images: ImageMetadata[];
+  captions?: string[];
+}
+
+const { images, captions = [] } = Astro.props;
+---
+
+<div class='slideshow rounded-lg border-[3px] border-black bg-white card-shadow overflow-hidden' tabindex='0' aria-roledescription='carousel'>
+  <div class='relative aspect-[3/2] bg-black'>
+    {
+      images.map((src, i) => (
+        <figure class='slide absolute inset-0 transition-opacity duration-500' data-active={i === 0 ? 'true' : 'false'} aria-hidden={i !== 0}>
+          <Image src={src} alt={captions[i] ?? `Project image ${i + 1}`} width={1600} class='h-full w-full object-contain' />
+        </figure>
+      ))
+    }
+  </div>
+  <div class='flex items-center justify-between gap-4 border-t-[3px] border-black p-4'>
+    <button type='button' class='prev brutal-nav' aria-label='Previous image'>&larr;</button>
+    <div class='flex-1 text-center'>
+      <p class='caption poppins'>{captions[0] ?? ''}</p>
+      <div class='dots flex justify-center gap-2 mt-2'>
+        {images.map((_, i) => <button type='button' class='dot' aria-label={`Go to image ${i + 1}`} data-index={i} data-active={i === 0 ? 'true' : 'false'} />)}
+      </div>
+    </div>
+    <button type='button' class='next brutal-nav' aria-label='Next image'>&rarr;</button>
+  </div>
+  <script type='application/json' class='captions' set:html={JSON.stringify(captions)} />
+</div>
+
+<style>
+  .slide { opacity: 0; }
+  .slide[data-active='true'] { opacity: 1; }
+  .brutal-nav {
+    font-size: 1.5rem;
+    line-height: 1;
+    padding: 0.5rem 1rem;
+    border: 2px solid black;
+    background: white;
+    filter: drop-shadow(4px 4px 0 black);
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+  }
+  .brutal-nav:hover { background: rgb(253 224 71); filter: drop-shadow(2px 2px 0 black); }
+  .dot {
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 9999px;
+    border: 2px solid black;
+    background: white;
+    cursor: pointer;
+  }
+  .dot[data-active='true'] { background: black; }
+  .slideshow:focus-visible { outline: 3px solid rgb(147 197 253); outline-offset: 4px; }
+</style>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('.slideshow').forEach((root) => {
+      const slides = [...root.querySelectorAll<HTMLElement>('.slide')];
+      const dots = [...root.querySelectorAll<HTMLElement>('.dot')];
+      const caption = root.querySelector<HTMLElement>('.caption');
+      const captions: string[] = JSON.parse(root.querySelector('.captions')?.textContent || '[]');
+      let index = 0;
+      const show = (i: number) => {
+        index = (i + slides.length) % slides.length;
+        slides.forEach((s, n) => {
+          s.dataset.active = String(n === index);
+          s.setAttribute('aria-hidden', String(n !== index));
+        });
+        dots.forEach((d, n) => (d.dataset.active = String(n === index)));
+        if (caption) caption.textContent = captions[index] ?? '';
+      };
+      root.querySelector('.prev')?.addEventListener('click', () => show(index - 1));
+      root.querySelector('.next')?.addEventListener('click', () => show(index + 1));
+      dots.forEach((d) => d.addEventListener('click', () => show(Number(d.dataset.index))));
+      root.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') show(index - 1);
+        if (e.key === 'ArrowRight') show(index + 1);
+      });
+    });
+  });
+</script>

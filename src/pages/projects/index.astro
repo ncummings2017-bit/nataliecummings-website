@@ -1,24 +1,35 @@
 ---
-import SectionHeader from '@components/generic/SectionHeader.astro';
-import ProjectCard from '@components/projects/ProjectCard.astro';
+import Slideshow from '@components/generic/Slideshow.astro';
+import { project } from '@data/project';
 import { site } from '@data/site';
+import { Card, Pill } from '@eliancodes/brutal-ui';
 import Layout from '@layouts/Default.astro';
-import { getProjects } from '@utils/content';
 
-const projects = await getProjects();
+const modules = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/projects/*.{jpg,jpeg,png,webp,avif,gif,svg}',
+  { eager: true },
+);
+const images = Object.keys(modules)
+  .sort()
+  .map((key) => modules[key].default);
 ---
 
-<Layout title='Projects' description={`Projects built by ${site.name}.`}>
+<Layout title='Projects' description={`${project.title}, a project by ${site.name}.`}>
   <main class='bg-blue-theme p-6 flex-1'>
-    <SectionHeader title='Projects' />
-    <ul class='grid md:grid-cols-2 lg:grid-cols-3 gap-8'>
-      {
-        projects.map((project) => (
-          <li class='[&>div]:h-full'>
-            <ProjectCard project={project} />
-          </li>
-        ))
-      }
-    </ul>
+    <div class='max-w-5xl mx-auto flex flex-col gap-10'>
+      <Card color='white'>
+        <div class='p-2 flex flex-col gap-4'>
+          <div class='flex flex-wrap justify-between items-baseline gap-2'>
+            <h2 class='text-3xl md:text-5xl dm-serif'>{project.title}</h2>
+            {project.year && <span class='sanchez'>{project.year}</span>}
+          </div>
+          {project.description.map((p) => <p class='poppins text-lg'>{p}</p>)}
+          <ul class='flex flex-wrap gap-3'>
+            {project.tags.map((tag) => <li class='sanchez'><Pill>{tag}</Pill></li>)}
+          </ul>
+        </div>
+      </Card>
+      {images.length > 0 && <Slideshow images={images} captions={project.captions} />}
+    </div>
   </main>
 </Layout>

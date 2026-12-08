@@ -7,17 +7,12 @@ The design is based on the [Brutal](https://github.com/eliancodes/brutal) theme 
 
 | What | Where |
 |---|---|
-| Name, roles, headline, bio, interests, email, social links | `src/data/site.ts` |
-| Written works (one Markdown file each) | `src/data/writing/*.md` |
-| Projects (one Markdown file each) | `src/data/projects/*.md` |
-| Images for writing/projects | Put them in `src/assets/` and reference them relatively, e.g. `image: ../../assets/cover.jpg` |
+| Name, roles, headline, bio, interests, email, social links, Substack URL | `src/data/site.ts` |
+| Blogs | Pulled automatically from the Substack RSS feed (`substack` in `site.ts`) at build time. The site rebuilds daily (and on every push) so new posts appear. |
+| Project text (title, summary, description, tags, captions) | `src/data/project.ts` |
+| Project slideshow images | Drop `.jpg`/`.png`/`.webp` files in `src/assets/projects/` (shown in file-name order) and delete the `0X-placeholder.svg` files |
 | Page background colors, fonts, scrollbar | `src/styles/global.css` (`bg-*-theme` classes) and the `<main class=...>` of each page in `src/pages/` |
 | Favicon | `public/favicon.svg` |
-
-**Writing** front matter: `title`, `description`, `pubDate` (YYYY-MM-DD), optional `type` (Short Story, Essay, Poem…), `tags`, `image`, `draft: true` (hidden on the live site).
-Each piece gets its own page at `/writing/<file-name>/`, tag pages at `/writing/tags/<tag>/`, and an RSS feed at `/feed.xml`.
-
-**Projects** front matter: `title`, `description`, optional `year`, `tags`, `links` (list of `{ label, url }`), `image`, `order`, `draft: true`.
 
 To add a new page (e.g. `/main-page`), create `src/pages/main-page.astro` using `@layouts/Default.astro`.
 Always build internal links with the `url()` helper from `@utils/url` so they work both on `github.io/<repo>/` and on a custom domain.

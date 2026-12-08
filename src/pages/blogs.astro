@@ -1,0 +1,16 @@
+---
+import BlogList from '@components/blogs/BlogList.astro';
+import SectionHeader from '@components/generic/SectionHeader.astro';
+import { site } from '@data/site';
+import Layout from '@layouts/Default.astro';
+import { getBlogPosts } from '@utils/substack';
+
+const posts = await getBlogPosts();
+---
+
+<Layout title='Blogs' description={`Blog posts by ${site.name}.`}>
+  <main class='bg-green-theme p-6 flex-1'>
+    <SectionHeader title='Blogs' href={site.substack} linkText='Subscribe on Substack' />
+    <BlogList posts={posts} />
+  </main>
+</Layout>

@@ -1,22 +1,22 @@
 // Edit this file to personalize the site.
-export type SocialIconName = 'github' | 'twitter' | 'linkedin' | 'instagram' | 'mail' | 'rss';
+export type SocialIconName = 'substack' | 'linkedin' | 'instagram' | 'mail';
 
 export const site = {
   name: 'Natalie Cummings',
   // Short descriptors shown on the home page.
-  roles: ['Writer', 'Engineer', 'Maker'],
-  headline: 'I write stories, build software, and share the things I make.',
-  description:
-    'Personal website of Natalie Cummings: writing, projects, and a little about me.',
+  roles: ['Writer', 'Maker'],
+  headline: 'I write stories and share the things I make.',
+  description: 'Personal website of Natalie Cummings: stories, blogs, and the things I make.',
   email: 'hello@example.com',
-  // Put a photo in src/assets/ and import it in src/pages/index.astro (see README).
+  // Blog posts on the site are pulled from this Substack's RSS feed at build time.
+  substack: 'https://monthle.substack.com',
   bio: [
-    'Hello! I’m Natalie, a writer and builder with interests that wander between fiction, technology, and craft.',
-    'This site collects my writing, the projects I’ve made, and a few notes about who I am.',
+    'Hello! I’m Natalie. I write stories and love making things.',
+    'This site collects my blog posts, the projects I’ve made, and a few notes about who I am.',
   ],
-  interests: ['Fiction', 'Essays', 'Software', 'Design', 'Books', 'Coffee'],
+  interests: ['Fiction', 'Essays', 'Design', 'Books', 'Coffee'],
   socials: [
-    { name: 'GitHub', url: 'https://github.com/ncummings2017-bit', icon: 'github' },
+    { name: 'Substack', url: 'https://monthle.substack.com', icon: 'substack' },
     { name: 'LinkedIn', url: 'https://www.linkedin.com/in/your-profile', icon: 'linkedin' },
     { name: 'Instagram', url: 'https://instagram.com/your-handle', icon: 'instagram' },
   ] as Array<{ name: string; url: string; icon: SocialIconName }>,

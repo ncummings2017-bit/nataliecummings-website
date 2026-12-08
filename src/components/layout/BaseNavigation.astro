@@ -9,15 +9,12 @@ interface Props {
 
 const navigationItems = [
   { name: 'Home', url: url() },
-  { name: 'Writing', url: url('writing/') },
+  { name: 'Blogs', url: url('blogs/') },
   { name: 'Projects', url: url('projects/') },
   { name: 'About', url: url('about/') },
 ];
 
-const socialIcons = [
-  ...site.socials,
-  { name: 'RSS', url: url('feed.xml'), icon: 'rss' as const },
-];
+const socialIcons = site.socials;
 
 const { pageTitle } = Astro.props;
 ---
@@ -49,7 +46,7 @@ const { pageTitle } = Astro.props;
             <a
               href={item.url}
               class='hover:text-green-700 transition-all duration-150 ease-in-out'
-              target={item.icon === 'rss' ? undefined : '_blank'}
+              target='_blank'
               rel='noopener'
               title={item.name}
             >

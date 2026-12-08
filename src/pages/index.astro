@@ -1,16 +1,15 @@
 ---
 import SectionHeader from '@components/generic/SectionHeader.astro';
 import SocialIcon from '@components/generic/SocialIcon.astro';
-import ProjectCard from '@components/projects/ProjectCard.astro';
-import WritingList from '@components/writing/WritingList.astro';
+import BlogList from '@components/blogs/BlogList.astro';
+import ProjectCard from '@components/generic/ProjectCard.astro';
 import { site } from '@data/site';
 import { Button, Card, Pill } from '@eliancodes/brutal-ui';
 import Layout from '@layouts/Default.astro';
-import { getProjects, getWriting } from '@utils/content';
+import { getBlogPosts } from '@utils/substack';
 import { url } from '@utils/url';
 
-const writing = (await getWriting()).slice(0, 3);
-const projects = (await getProjects()).slice(0, 3);
+const posts = (await getBlogPosts()).slice(0, 3);
 ---
 
 <Layout title='Home' pageTitle={`${site.name} | Home`} description={site.description}>
@@ -25,7 +24,7 @@ const projects = (await getProjects()).slice(0, 3);
             </p>
             <p class='outfit text-xl md:text-3xl lg:text-4xl'>{site.headline}</p>
             <div class='flex flex-wrap gap-4 mt-2'>
-              <Button href={url('writing/')}>Read my writing &rarr;</Button>
+              <Button href={url('blogs/')}>Read my blogs &rarr;</Button>
               <Button href={url('projects/')}>See my projects &rarr;</Button>
             </div>
           </div>
@@ -78,22 +77,18 @@ const projects = (await getProjects()).slice(0, 3);
       </div>
     </section>
 
-    <section id='writing' class='mt-12'>
-      <SectionHeader title='Recent writing' href={url('writing/')} linkText='All writing' />
-      <WritingList entries={writing} />
+    <section id='blogs' class='mt-12'>
+      <SectionHeader title='Blogs' href={url('blogs/')} linkText='All blogs' />
+      <BlogList posts={posts} />
     </section>
 
     <section id='projects' class='mt-16 mb-8'>
-      <SectionHeader title='Projects' href={url('projects/')} linkText='All projects' />
-      <ul class='grid md:grid-cols-2 lg:grid-cols-3 gap-8'>
-        {
-          projects.map((project) => (
-            <li class='[&>div]:h-full'>
-              <ProjectCard project={project} />
-            </li>
-          ))
-        }
-      </ul>
+      <SectionHeader title='Projects' href={url('projects/')} linkText='View project' />
+      <div class='grid md:grid-cols-2 lg:grid-cols-3 gap-8'>
+        <div class='[&>div]:h-full'>
+          <ProjectCard />
+        </div>
+      </div>
     </section>
   </main>
 </Layout>
