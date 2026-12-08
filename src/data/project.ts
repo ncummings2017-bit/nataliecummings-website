@@ -10,7 +10,6 @@ export const project = {
     'Tell the story of this project here: what it is, what inspired it, and how it came together.',
     'The images below walk through the project. Use the arrows, swipe, or your keyboard to flip through them.',
   ],
-  tags: ['Handmade', 'Design'],
   // Optional captions, matched to slideshow images in order.
   captions: ['Placeholder image 1', 'Placeholder image 2', 'Placeholder image 3'],
 };

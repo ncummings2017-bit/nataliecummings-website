@@ -1,6 +1,6 @@
 ---
 import { project } from '@data/project';
-import { Button, Card, Pill } from '@eliancodes/brutal-ui';
+import { Button, Card } from '@eliancodes/brutal-ui';
 import { url } from '@utils/url';
 ---
 
@@ -11,9 +11,6 @@ import { url } from '@utils/url';
       {project.year && <span class='sanchez text-sm'>{project.year}</span>}
     </div>
     <p class='poppins flex-1'>{project.summary}</p>
-    <ul class='flex flex-wrap gap-3 mt-2'>
-      {project.tags.map((tag) => <li class='sanchez'><Pill>{tag}</Pill></li>)}
-    </ul>
     <div class='flex justify-end mt-4'>
       <Button href={url('projects/')}>View project &rarr;</Button>
     </div>

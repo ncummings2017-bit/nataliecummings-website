@@ -11,7 +11,7 @@ The design is based on the [Brutal](https://github.com/eliancodes/brutal) theme 
 |---|---|
 | Name, roles, headline, bio, interests, email, social links, Substack URL | `src/data/site.ts` |
 | Blogs | Pulled automatically from the Substack RSS feed (`substack` in `site.ts`) at build time. The site rebuilds daily (and on every push) so new posts appear. |
-| Project text (title, summary, description, tags, captions) | `src/data/project.ts` |
+| Project text (title, summary, description, captions) | `src/data/project.ts` |
 | First chapter text (behind the Projects page button) | `src/data/first-chapter.md` (Markdown) |
 | Project slideshow images | Drop `.jpg`/`.png`/`.webp` files in `src/assets/projects/` (shown in file-name order) and delete the `0X-placeholder.svg` files |
 | About page slideshow images | Same, but in `src/assets/about/`; captions are `aboutCaptions` in `src/data/site.ts` |

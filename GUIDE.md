@@ -51,7 +51,7 @@ To edit a file on GitHub, open it, click the ✏️ pencil icon, make the change
 | What | File |
 |---|---|
 | Name, headline, bio, interests, email, social links, Substack URL | `src/data/site.ts` |
-| Project title, year, summary, description, tags, captions | `src/data/project.ts` |
+| Project title, year, summary, description, captions | `src/data/project.ts` |
 
 Blog posts come from Substack automatically: new posts appear within a day thanks to the daily rebuild. To show one right away, go to **Actions → Deploy to GitHub Pages → Run workflow**.
 
