@@ -57,7 +57,7 @@ import { site } from '@data/site';
 </style>
 
 <script>
-  document.addEventListener('astro:page-load', () => {
+  {
     const backToTop = document.querySelector('.backToTop');
 
     const toggleBackToTopButton = () => {
@@ -76,5 +76,5 @@ import { site } from '@data/site';
     });
 
     window.addEventListener('scroll', toggleBackToTopButton);
-  });
+  }
 </script>

@@ -1,5 +1,4 @@
 ---
-import { ClientRouter } from 'astro:transitions';
 import { site } from '@data/site';
 import { url } from '@utils/url';
 
@@ -37,8 +36,6 @@ const fullTitle = title === 'Home' ? site.name : `${title} | ${site.name}`;
   <link rel='sitemap' href={url('sitemap-index.xml')} />
 
   <title>{fullTitle}</title>
-
-  <ClientRouter />
 
   <slot />
 </head>

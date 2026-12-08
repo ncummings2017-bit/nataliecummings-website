@@ -52,3 +52,8 @@ The workflow auto-detects the correct URL, so it works whether the repo is:
    - `CNAME` `www` → `<owner>.github.io`
 3. Re-run the deploy workflow (Actions tab → Run workflow) so links use the new domain.
 4. Tick **Enforce HTTPS** once available.
+
+## Security
+
+- A Content-Security-Policy is set in `astro.config.ts` (`security.csp`). If you embed outside content later (e.g. a YouTube video or images from another site), add its domain to the matching directive there.
+- Blog posts from Substack are filtered at build time: only `https` links to the Substack and images from Substack's CDN are kept (`src/utils/substack.ts`).

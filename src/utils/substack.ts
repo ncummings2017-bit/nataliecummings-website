@@ -20,6 +20,22 @@ const HEADERS = {
   Accept: 'application/rss+xml, application/xml, application/json, text/xml, */*',
 };
 
+const IMAGE_HOSTS = ['substackcdn.com', 'substack-post-media.s3.amazonaws.com'];
+
+const hostMatches = (host: string, allowed: string) => host === allowed || host.endsWith(`.${allowed}`);
+
+// Feed data comes from outside (and possibly via a third-party relay), so only
+// keep https links to the Substack itself and https images from Substack's CDN.
+function safeUrl(value: unknown, allowedHosts: string[]): string | undefined {
+  try {
+    const parsed = new URL(String(value));
+    if (parsed.protocol !== 'https:') return undefined;
+    return allowedHosts.some((h) => hostMatches(parsed.hostname, h)) ? parsed.href : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 const byDate = (posts: BlogPost[]) => posts.sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
 
 async function get(url: string) {
@@ -66,7 +82,10 @@ async function fetchPosts(): Promise<BlogPost[]> {
     ['relay', fromRelay],
   ] as const) {
     try {
-      const posts = (await load(base)).filter((p) => p.title && p.url);
+      const linkHosts = [new URL(base).hostname, 'substack.com'];
+      const posts = (await load(base))
+        .map((p) => ({ ...p, url: safeUrl(p.url, linkHosts) ?? '', image: safeUrl(p.image, IMAGE_HOSTS) }))
+        .filter((p) => p.title && p.url && !Number.isNaN(p.pubDate.valueOf()));
       if (posts.length) {
         console.info(`[substack] Loaded ${posts.length} posts via ${name}`);
         return byDate(posts);

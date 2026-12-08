@@ -30,7 +30,7 @@ const { images, captions = [], label = 'Project image' } = Astro.props;
     </div>
     <button type='button' class='next brutal-nav' aria-label='Next image'>&rarr;</button>
   </div>
-  <script type='application/json' class='captions' set:html={JSON.stringify(captions)} />
+  <script type='application/json' class='captions' set:html={JSON.stringify(captions).replace(/</g, '\\u003c')} />
 </div>
 
 <style>
@@ -60,7 +60,7 @@ const { images, captions = [], label = 'Project image' } = Astro.props;
 </style>
 
 <script>
-  document.addEventListener('astro:page-load', () => {
+  {
     document.querySelectorAll<HTMLElement>('.slideshow').forEach((root) => {
       const slides = [...root.querySelectorAll<HTMLElement>('.slide')];
       const dots = [...root.querySelectorAll<HTMLElement>('.dot')];
@@ -84,5 +84,5 @@ const { images, captions = [], label = 'Project image' } = Astro.props;
         if (e.key === 'ArrowRight') show(index + 1);
       });
     });
-  });
+  }
 </script>
