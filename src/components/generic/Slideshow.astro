@@ -19,7 +19,6 @@ const { images, captions = [], label = 'Project image' } = Astro.props;
         </figure>
       ))
     }
-    <button type='button' class='expand' aria-label='View full screen'>&#x2922;</button>
   </div>
   <div class='flex items-center justify-between gap-4 border-t-[3px] border-black p-4'>
     <button type='button' class='prev brutal-nav' aria-label='Previous image'>&larr;</button>
@@ -73,20 +72,6 @@ const { images, captions = [], label = 'Project image' } = Astro.props;
   }
   .dot[data-active='true']::before { background: black; }
   .stage { touch-action: pan-y; cursor: zoom-in; }
-  .expand {
-    position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
-    width: 2.5rem;
-    height: 2.5rem;
-    font-size: 1.25rem;
-    line-height: 1;
-    border: 2px solid black;
-    background: white;
-    filter: drop-shadow(3px 3px 0 black);
-    cursor: pointer;
-  }
-  .expand:hover { background: rgb(253 224 71); }
   /* Full-screen viewer */
   .lightbox {
     width: 100vw;
@@ -203,10 +188,6 @@ const { images, captions = [], label = 'Project image' } = Astro.props;
         fillLightbox();
         dialog.showModal();
       };
-      root.querySelector('.expand')?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        openLightbox();
-      });
       root.querySelector('.lightbox-close')?.addEventListener('click', () => dialog?.close());
       root.querySelector('.lightbox-prev')?.addEventListener('click', () => show(index - 1));
       root.querySelector('.lightbox-next')?.addEventListener('click', () => show(index + 1));
