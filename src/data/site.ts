@@ -5,13 +5,13 @@ export const site = {
   name: 'Natalie Cummings',
   // Short descriptors shown on the home page.
   roles: ['Writer', 'Maker'],
-  headline: 'When I'm not holding down the fort in corporate America, I like to write, craft, & travel.',
+  headline: 'When I\'m not holding down the fort in corporate America, I like to write, craft, & travel.',
   description: 'Personal website of Natalie Cummings: information about my novels & a second home for my blog posts.',
   email: 'hello@example.com',
   // Blog posts on the site are pulled from this Substack's RSS feed at build time.
   substack: 'https://monthlie.substack.com',
   bio: [
-    'Nice to meet you!  I'm Natalie.  I write stories about falling in love, because more often than not, I think loving others is kind of the whole point.',
+    'Nice to meet you!  I\'m Natalie.  I write stories about falling in love, because more often than not, I think loving others is kind of the whole point.',
     'Two truths and a lie:',
     '1. I competed in the National Spelling Bee',
     '2. I practiced gymnastics for 10 years',
