@@ -1,8 +1,17 @@
 ---
+import Slideshow from '@components/generic/Slideshow.astro';
 import SocialIcon from '@components/generic/SocialIcon.astro';
 import { site } from '@data/site';
 import { Button, Card, Pill } from '@eliancodes/brutal-ui';
 import Layout from '@layouts/Default.astro';
+
+const modules = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/about/*.{jpg,jpeg,png,webp,avif,gif,svg}',
+  { eager: true },
+);
+const images = Object.keys(modules)
+  .sort()
+  .map((key) => modules[key].default);
 ---
 
 <Layout title='About' description={`About ${site.name}.`}>
@@ -17,6 +26,11 @@ import Layout from '@layouts/Default.astro';
             </div>
           </div>
         </Card>
+        {images.length > 0 && (
+          <div class='mt-8'>
+            <Slideshow images={images} captions={site.aboutCaptions} label='Photo' />
+          </div>
+        )}
       </div>
       <div class='md:col-span-3 flex flex-col gap-8'>
         <Card color='rgb(147 197 253)'>

@@ -4,9 +4,10 @@ import { Image } from 'astro:assets';
 interface Props {
   images: ImageMetadata[];
   captions?: string[];
+  label?: string;
 }
 
-const { images, captions = [] } = Astro.props;
+const { images, captions = [], label = 'Project image' } = Astro.props;
 ---
 
 <div class='slideshow rounded-lg border-[3px] border-black bg-white card-shadow overflow-hidden' tabindex='0' aria-roledescription='carousel'>
@@ -14,7 +15,7 @@ const { images, captions = [] } = Astro.props;
     {
       images.map((src, i) => (
         <figure class='slide absolute inset-0 transition-opacity duration-500' data-active={i === 0 ? 'true' : 'false'} aria-hidden={i !== 0}>
-          <Image src={src} alt={captions[i] ?? `Project image ${i + 1}`} width={1600} class='h-full w-full object-contain' />
+          <Image src={src} alt={captions[i] ?? `${label} ${i + 1}`} width={1600} class='h-full w-full object-contain' />
         </figure>
       ))
     }

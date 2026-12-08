@@ -77,18 +77,18 @@ const posts = (await getBlogPosts()).slice(0, 3);
       </div>
     </section>
 
-    <section id='blogs' class='mt-12'>
-      <SectionHeader title='Blogs' href={url('blogs/')} linkText='All blogs' />
-      <BlogList posts={posts} />
-    </section>
-
-    <section id='projects' class='mt-16 mb-8'>
+    <section id='projects' class='mt-12'>
       <SectionHeader title='Projects' href={url('projects/')} linkText='View project' />
       <div class='grid md:grid-cols-2 lg:grid-cols-3 gap-8'>
         <div class='[&>div]:h-full'>
           <ProjectCard />
         </div>
       </div>
+    </section>
+
+    <section id='blogs' class='mt-16 mb-8'>
+      <SectionHeader title='Blogs' href={url('blogs/')} linkText='All blogs' />
+      <BlogList posts={posts} />
     </section>
   </main>
 </Layout>
