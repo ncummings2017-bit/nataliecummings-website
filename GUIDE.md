@@ -4,10 +4,42 @@ Everyday how-tos for updating the site. Everything here can be done in the brows
 
 Want to preview changes on your own computer first, or update the project's packages? See [DEVELOPING.md](DEVELOPING.md).
 
+- [Adding a project](#adding-a-project)
 - [Adding images](#adding-images)
 - [Editing text](#editing-text)
 - [Editing the first chapter](#editing-the-first-chapter)
 - [Using your own domain name](#using-your-own-domain-name)
+
+---
+
+## Adding a project
+
+Each project is a folder in `src/content/projects/`. The folder name becomes the page address, so `src/content/projects/my-book/` is shown at `/projects/my-book/`. Use lowercase letters, numbers and dashes only.
+
+A project folder contains:
+
+| File | What it's for |
+|---|---|
+| `index.md` | **Required.** Title, year, summary and captions at the top; the description below. |
+| `01-….jpg`, `02-….jpg`, … | The slideshow images, in file-name order. The first one is also the cover on the project's card. |
+| `chapter.md` | **Optional.** If present, the project page shows a **Read First Chapter** button. See [Editing the first chapter](#editing-the-first-chapter). |
+
+### Steps (in the browser)
+
+1. On GitHub, open `src/content/projects/project-one/index.md` and copy its contents.
+2. Go back to `src/content/projects/`, click **Add file → Create new file**, and type `my-book/index.md` as the name. Typing the `/` creates the folder.
+3. Paste, change the title, year, summary, captions and description, then click **Commit changes**.
+4. Open the new folder and upload images (see [Adding images](#adding-images)).
+
+The top block of `index.md` also accepts:
+
+- `order: 1`: lower numbers are listed first. Without it, projects are listed newest `year` first.
+- `draft: true`: hides the project while you work on it.
+- `chapterButton: Read the Prologue`: changes the button text.
+
+The home page shows the first three projects; the Projects page shows them all.
+
+To remove a project, delete its folder. The `project-one` placeholder can go once you have a real project.
 
 ---
 
@@ -25,12 +57,12 @@ A third-party host is only worth it for very large collections (thousands of pho
 
 | Slideshow | Folder | Captions |
 |---|---|---|
-| Projects page | `src/assets/projects/` | `captions` in `src/data/project.ts` |
+| A project | That project's folder, e.g. `src/content/projects/project-one/` | `captions` in that folder's `index.md` |
 | About page | `src/assets/about/` | `aboutCaptions` in `src/data/site.ts` |
 
 ### Steps (in the browser)
 
-1. On GitHub, open the repo and go to the folder (e.g. `src/assets/projects/`).
+1. On GitHub, open the repo and go to the folder (e.g. `src/content/projects/project-one/`).
 2. Click **Add file → Upload files**, drag your photos in, and click **Commit changes**.
 3. Delete the placeholders: open each `01-placeholder.svg`, `02-…`, `03-…` file, click **⋯ → Delete file**, and commit.
 4. Update the captions (see the table above). Captions match the images in order: the first caption goes with the first image, and so on.
@@ -51,7 +83,7 @@ To edit a file on GitHub, open it, click the ✏️ pencil icon, make the change
 | What | File |
 |---|---|
 | Name, headline, bio, interests, email, social links, Substack URL | `src/data/site.ts` |
-| Project title, year, summary, description, captions | `src/data/project.ts` |
+| A project's title, year, summary, description, captions | `index.md` in the project's folder in `src/content/projects/` |
 
 Blog posts come from Substack automatically: new posts appear within a day thanks to the daily rebuild. To show one right away, go to **Actions → Deploy to GitHub Pages → Run workflow**.
 
@@ -59,7 +91,7 @@ Blog posts come from Substack automatically: new posts appear within a day thank
 
 ## Editing the first chapter
 
-The **Read First Chapter** button on the Projects page opens the chapter. Its text lives in `src/data/first-chapter.md`; edit it with the ✏️ pencil like any other file.
+A project's chapter lives in `chapter.md` inside its folder, e.g. `src/content/projects/project-one/chapter.md`. Edit it with the ✏️ pencil like any other file. To add a chapter to another project, create a `chapter.md` in that project's folder; the **Read First Chapter** button appears automatically. Delete the file to remove the button.
 
 The block between the two `---` lines at the top sets the title and subtitle. Everything below it is the chapter, written in Markdown:
 
@@ -74,7 +106,7 @@ The block between the two `---` lines at the top sets the title and subtitle. Ev
 | `- item` on each line | A bulleted list |
 | `[page break]` on its own line | Starts a new page, with Previous/Next buttons and "Page 2 of 5" |
 
-Page 1 is at `/projects/first-chapter/`, page 2 at `/projects/first-chapter/2/`, and so on. With no page breaks, the chapter is one scrolling page.
+Page 1 is at `/projects/<project>/chapter/`, page 2 at `/projects/<project>/chapter/2/`, and so on. With no page breaks, the chapter is one scrolling page.
 
 The pages are **unlisted**: they aren't in the menu, the sitemap, or search results. They aren't private, though; anyone with the link can read them.
 

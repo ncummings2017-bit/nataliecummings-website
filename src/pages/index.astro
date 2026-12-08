@@ -2,14 +2,16 @@
 import SectionHeader from '@components/generic/SectionHeader.astro';
 import SocialIcon from '@components/generic/SocialIcon.astro';
 import BlogList from '@components/blogs/BlogList.astro';
-import ProjectCard from '@components/generic/ProjectCard.astro';
+import ProjectGrid from '@components/generic/ProjectGrid.astro';
 import { site } from '@data/site';
 import { Button, Card, Pill } from '@eliancodes/brutal-ui';
 import Layout from '@layouts/Default.astro';
+import { getProjects } from '@utils/projects';
 import { getBlogPosts } from '@utils/substack';
 import { url } from '@utils/url';
 
 const posts = (await getBlogPosts()).slice(0, 3);
+const projects = await getProjects();
 ---
 
 <Layout title='Home' pageTitle={`${site.name} | Home`} description={site.description}>
@@ -78,12 +80,8 @@ const posts = (await getBlogPosts()).slice(0, 3);
     </section>
 
     <section id='projects' class='mt-12'>
-      <SectionHeader title='Projects' href={url('projects/')} linkText='View project' />
-      <div class='grid md:grid-cols-2 lg:grid-cols-3 gap-8'>
-        <div class='[&>div]:h-full'>
-          <ProjectCard />
-        </div>
-      </div>
+      <SectionHeader title='Projects' href={url('projects/')} linkText='All projects' />
+      <ProjectGrid projects={projects.slice(0, 3)} />
     </section>
 
     <section id='blogs' class='mt-16 mb-8'>

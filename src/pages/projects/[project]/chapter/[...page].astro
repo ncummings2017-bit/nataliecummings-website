@@ -1,40 +1,44 @@
 ---
-// Unlisted reading page: reached only from the "Read First Chapter" button.
-// It's left out of the sitemap and marked noindex for search engines.
-// The text is split into pages wherever a line reads [page break]; page 1 is
-// /projects/first-chapter/, page 2 is /projects/first-chapter/2/, and so on.
+// Unlisted reading pages for a project's chapter.md, reached only from the
+// project's "Read First Chapter" button. They're left out of the sitemap and
+// marked noindex. The text is split into pages wherever a line reads
+// [page break]: page 1 is /projects/<project>/chapter/, page 2 is .../chapter/2/.
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
-import * as chapter from '@data/first-chapter.md';
-import { project } from '@data/project';
 import { site } from '@data/site';
 import { Button } from '@eliancodes/brutal-ui';
 import Layout from '@layouts/Default.astro';
+import { getChapter, getProjects } from '@utils/projects';
 import { url } from '@utils/url';
 import type { GetStaticPaths } from 'astro';
 
 export const getStaticPaths = (async () => {
-  const parts = chapter
-    .rawContent()
-    .split(/^[ \t]*\[page break\][ \t]*$/im)
-    .filter((part) => part.trim());
-  const pages = parts.length ? parts : [''];
   const markdown = await createMarkdownProcessor();
-  const html = await Promise.all(pages.map(async (part) => (await markdown.render(part)).code));
-  return html.map((body, i) => ({
-    params: { page: i === 0 ? undefined : String(i + 1) },
-    props: { body, current: i + 1, total: html.length },
-  }));
+  const perProject = await Promise.all(
+    (await getProjects()).map(async (project) => {
+      const chapter = await getChapter(project.id);
+      if (!chapter) return [];
+      const parts = (chapter.body ?? '').split(/^[ \t]*\[page break\][ \t]*$/im).filter((part) => part.trim());
+      const pages = parts.length ? parts : [''];
+      const html = await Promise.all(pages.map(async (part) => (await markdown.render(part)).code));
+      return html.map((body, i) => ({
+        params: { project: project.id, page: i === 0 ? undefined : String(i + 1) },
+        props: { body, current: i + 1, total: html.length, chapter: chapter.data, project: { id: project.id, title: project.data.title } },
+      }));
+    }),
+  );
+  return perProject.flat();
 }) satisfies GetStaticPaths;
 
-const { body, current, total } = Astro.props;
-const { title, subtitle } = chapter.frontmatter as { title: string; subtitle?: string };
-const pageUrl = (n: number) => url(n === 1 ? 'projects/first-chapter/' : `projects/first-chapter/${n}/`);
+const { body, current, total, chapter, project } = Astro.props;
+const { title, subtitle } = chapter;
+const projectUrl = url(`projects/${project.id}/`);
+const pageUrl = (n: number) => url(`projects/${project.id}/chapter/${n === 1 ? '' : `${n}/`}`);
 ---
 
 <Layout title={total > 1 ? `${title} (page ${current} of ${total})` : title} description={`${title} by ${site.name}.`} pageTitle={project.title} noindex>
   <main class='bg-blue-theme p-4 md:p-6 flex-1'>
     <article class='max-w-3xl mx-auto bg-white border-[3px] border-black rounded-lg card-shadow px-6 py-10 md:px-16 md:py-14'>
-      <a href={url('projects/')} class='poppins text-sm hover:underline'>&larr; Back to {project.title}</a>
+      <a href={projectUrl} class='poppins text-sm hover:underline'>&larr; Back to {project.title}</a>
       {
         current === 1 ? (
           <header class='mt-8 mb-10 text-center'>
@@ -70,7 +74,7 @@ const pageUrl = (n: number) => url(n === 1 ? 'projects/first-chapter/' : `projec
         )
       }
       <p class='mt-12 text-center'>
-        <a href={url('projects/')} class='poppins text-sm hover:underline'>&larr; Back to {project.title}</a>
+        <a href={projectUrl} class='poppins text-sm hover:underline'>&larr; Back to {project.title}</a>
       </p>
     </article>
   </main>

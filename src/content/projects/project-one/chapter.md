@@ -1,5 +1,5 @@
 ---
-# Shown at the top of the "Read First Chapter" page.
+# Optional file. When present, the project page shows a "Read First Chapter" button.
 title: Chapter One
 subtitle: From Project One
 ---

@@ -1,36 +1,16 @@
 ---
-import Slideshow from '@components/generic/Slideshow.astro';
-import { project } from '@data/project';
+import ProjectGrid from '@components/generic/ProjectGrid.astro';
 import { site } from '@data/site';
-import { Button, Card } from '@eliancodes/brutal-ui';
 import Layout from '@layouts/Default.astro';
-import { url } from '@utils/url';
+import { getProjects } from '@utils/projects';
 
-const modules = import.meta.glob<{ default: ImageMetadata }>(
-  '../../assets/projects/*.{jpg,jpeg,png,webp,avif,gif,svg}',
-  { eager: true },
-);
-const images = Object.keys(modules)
-  .sort()
-  .map((key) => modules[key].default);
+const projects = await getProjects();
 ---
 
-<Layout title='Projects' description={`${project.title}, a project by ${site.name}.`}>
+<Layout title='Projects' description={`Things made by ${site.name}.`}>
   <main class='bg-blue-theme p-6 flex-1'>
-    <div class='max-w-5xl mx-auto flex flex-col gap-10'>
-      <Card color='white'>
-        <div class='p-2 flex flex-col gap-4'>
-          <div class='flex flex-wrap justify-between items-baseline gap-2'>
-            <h2 class='text-3xl md:text-5xl dm-serif'>{project.title}</h2>
-            {project.year && <span class='sanchez'>{project.year}</span>}
-          </div>
-          {project.description.map((p) => <p class='poppins text-lg'>{p}</p>)}
-          <div class='mt-2'>
-            <Button href={url('projects/first-chapter/')} color='rgb(253 224 71)'>Read First Chapter</Button>
-          </div>
-        </div>
-      </Card>
-      {images.length > 0 && <Slideshow images={images} captions={project.captions} />}
+    <div class='max-w-6xl mx-auto'>
+      <ProjectGrid projects={projects} />
     </div>
   </main>
 </Layout>

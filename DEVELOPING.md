@@ -36,7 +36,7 @@ Open **http://localhost:4321** in your browser. Leave the command running and ed
 Good to know:
 
 - **Blog posts** are fetched from Substack once, when the dev server starts. Stop and restart it to see new posts.
-- **New images** dropped into `src/assets/projects/` or `src/assets/about/` show up on the next refresh.
+- **New images** dropped into a project folder in `src/content/projects/` or into `src/assets/about/` show up on the next refresh.
 - If port 4321 is busy, Astro picks the next free one (e.g. 4322). The terminal shows the exact address.
 
 ### Preview the real (production) build

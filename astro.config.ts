@@ -25,7 +25,7 @@ export default defineConfig({
   base: process.env.BASE || '/',
   trailingSlash: 'ignore',
   // Unlisted pages are kept out of the sitemap.
-  integrations: [sitemap({ filter: (page) => !page.includes('/projects/first-chapter') })],
+  integrations: [sitemap({ filter: (page) => !/\/projects\/[^/]+\/chapter\//.test(page) })],
   // Content-Security-Policy <meta> tag (GitHub Pages can't send headers).
   // Astro hashes its own scripts/styles; images may only come from this site
   // and Substack's CDN.

@@ -1,0 +1,24 @@
+---
+import ProjectCard from '@components/generic/ProjectCard.astro';
+import type { Project } from '@utils/projects';
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+---
+
+{
+  projects.length > 0 ? (
+    <div class='grid md:grid-cols-2 lg:grid-cols-3 gap-8'>
+      {projects.map((project) => (
+        <div class='[&>div]:h-full'>
+          <ProjectCard project={project} />
+        </div>
+      ))}
+    </div>
+  ) : (
+    <p class='poppins text-lg'>Projects are coming soon.</p>
+  )
+}
