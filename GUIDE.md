@@ -2,6 +2,8 @@
 
 Everyday how-tos for updating the site. Everything here can be done in the browser on GitHub, with no tools to install. Every commit to `main` rebuilds and publishes the site automatically, which takes about a minute (watch it under the **Actions** tab).
 
+Want to preview changes on your own computer first, or update the project's packages? See [DEVELOPING.md](DEVELOPING.md).
+
 - [Adding images](#adding-images)
 - [Editing text](#editing-text)
 - [Using your own domain name](#using-your-own-domain-name)

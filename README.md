@@ -3,7 +3,7 @@
 A fast, static personal site built with [Astro](https://astro.build) + Tailwind CSS and deployed to GitHub Pages.
 The design is based on the [Brutal](https://github.com/eliancodes/brutal) theme by Elian Van Cutsem (MIT, see `LICENSE`).
 
-> **Updating the site?** See [GUIDE.md](GUIDE.md) for adding images, editing text, and setting up a custom domain, all from the browser.
+> **Updating the site?** See [GUIDE.md](GUIDE.md) for adding images, editing text, and setting up a custom domain, all from the browser. Working on your own computer? See [DEVELOPING.md](DEVELOPING.md).
 
 ## Customize
 
@@ -22,12 +22,11 @@ Always build internal links with the `url()` helper from `@utils/url` so they wo
 
 ## Run locally
 
-Requires Node 22+.
+Requires Node 22.12+. See [DEVELOPING.md](DEVELOPING.md) for live preview, checks, and updating dependencies.
 
 ```sh
 npm install
 npm run dev      # http://localhost:4321
-npm run build    # outputs to dist/
 ```
 
 ## Deploy to any GitHub repo
