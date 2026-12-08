@@ -32,7 +32,7 @@ const { images, captions = [], label = 'Project image' } = Astro.props;
     <button type='button' class='next brutal-nav' aria-label='Next image'>&rarr;</button>
   </div>
   <dialog class='lightbox' aria-label='Full-screen image viewer'>
-    <img class='lightbox-img' alt='' />
+    <img class='lightbox-img' alt='' draggable='false' />
     <p class='lightbox-caption poppins'></p>
     <button type='button' class='lightbox-close brutal-nav' aria-label='Close full screen'>&times;</button>
     <button type='button' class='lightbox-prev brutal-nav' aria-label='Previous image'>&larr;</button>
@@ -97,7 +97,9 @@ const { images, captions = [], label = 'Project image' } = Astro.props;
     padding: 0;
     border: 0;
     background: rgb(0 0 0 / 0.95);
-    touch-action: pan-y;
+    overflow: hidden;
+    touch-action: none;
+    cursor: zoom-out;
   }
   .lightbox[open] { display: grid; place-items: center; }
   .lightbox::backdrop { background: rgb(0 0 0 / 0.95); }
@@ -105,8 +107,14 @@ const { images, captions = [], label = 'Project image' } = Astro.props;
     max-width: 100vw;
     max-height: 100dvh;
     object-fit: contain;
-    cursor: zoom-out;
+    cursor: zoom-in;
+    user-select: none;
+    -webkit-user-select: none;
+    transform-origin: center;
   }
+  .lightbox-img.zoomed { cursor: grab; }
+  .lightbox-img.animate { transition: transform 0.2s ease-out; }
+  .lightbox-close, .lightbox-prev, .lightbox-next, .lightbox-caption { z-index: 1; }
   .lightbox-caption {
     position: absolute;
     bottom: 1rem;
@@ -155,6 +163,40 @@ const { images, captions = [], label = 'Project image' } = Astro.props;
         bigImg.src = img.currentSrc || img.src;
         bigImg.alt = img.alt;
         if (bigCaption) bigCaption.textContent = captions[index] ?? '';
+        resetZoom(false);
+      };
+      // Zoom and pan inside the viewer
+      const MAX_ZOOM = 5;
+      let scale = 1;
+      let tx = 0;
+      let ty = 0;
+      const render = (animate: boolean) => {
+        if (!bigImg) return;
+        const maxX = Math.max(0, (bigImg.offsetWidth * scale - window.innerWidth) / 2);
+        const maxY = Math.max(0, (bigImg.offsetHeight * scale - window.innerHeight) / 2);
+        tx = Math.min(maxX, Math.max(-maxX, tx));
+        ty = Math.min(maxY, Math.max(-maxY, ty));
+        bigImg.classList.toggle('animate', animate);
+        bigImg.classList.toggle('zoomed', scale > 1);
+        bigImg.style.transform = scale > 1 ? `translate(${tx}px, ${ty}px) scale(${scale})` : '';
+      };
+      const resetZoom = (animate = true) => {
+        scale = 1;
+        tx = 0;
+        ty = 0;
+        render(animate);
+      };
+      // Zoom to `next`, keeping the screen point (x, y) in the same spot.
+      const zoomAt = (x: number, y: number, next: number, animate = false) => {
+        if (!bigImg) return;
+        next = Math.min(MAX_ZOOM, Math.max(1, next));
+        const cx = x - window.innerWidth / 2;
+        const cy = y - window.innerHeight / 2;
+        tx = cx - ((cx - tx) / scale) * next;
+        ty = cy - ((cy - ty) / scale) * next;
+        scale = next;
+        if (scale === 1) resetZoom(animate);
+        else render(animate);
       };
       const openLightbox = () => {
         if (!dialog) return;
@@ -189,15 +231,89 @@ const { images, captions = [], label = 'Project image' } = Astro.props;
       onSwipe(root.querySelector<HTMLElement>('.stage'), (target) => {
         if (!(target instanceof HTMLElement && target.closest('button'))) openLightbox();
       });
-      onSwipe(dialog, (target) => {
-        if (!(target instanceof HTMLElement && target.closest('button'))) dialog?.close();
+      // Viewer gestures: tap the image to zoom in/out, pinch or scroll to zoom,
+      // drag to move around, swipe to change image, tap the background to close.
+      const pointers = new Map<number, { x: number; y: number }>();
+      let start = { x: 0, y: 0, target: null as EventTarget | null };
+      let multiTouch = false;
+      let pinchDist = 0;
+      const midpoint = () => {
+        const [a, b] = [...pointers.values()];
+        return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) };
+      };
+      dialog?.addEventListener('pointerdown', (e) => {
+        if (e.target instanceof HTMLElement && e.target.closest('button')) return;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pointers.size === 1) {
+          start = { x: e.clientX, y: e.clientY, target: e.target };
+          multiTouch = false;
+        } else if (pointers.size === 2) {
+          multiTouch = true;
+          pinchDist = midpoint().d;
+        }
+      });
+      dialog?.addEventListener('pointermove', (e) => {
+        const prev = pointers.get(e.pointerId);
+        if (!prev) return;
+        const before = pointers.size === 2 ? midpoint() : null;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (before) {
+          const now = midpoint();
+          tx += now.x - before.x;
+          ty += now.y - before.y;
+          if (pinchDist > 0) zoomAt(now.x, now.y, scale * (now.d / pinchDist));
+          pinchDist = now.d;
+        } else if (scale > 1) {
+          tx += e.clientX - prev.x;
+          ty += e.clientY - prev.y;
+          render(false);
+        }
+      });
+      const endPointer = (e: PointerEvent, cancelled: boolean) => {
+        if (!pointers.delete(e.pointerId)) return;
+        if (pointers.size === 1) pinchDist = 0;
+        if (cancelled || multiTouch || pointers.size > 0) return;
+        const dx = e.clientX - start.x;
+        const dy = e.clientY - start.y;
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) {
+          if (start.target === bigImg) {
+            if (scale > 1) resetZoom();
+            else zoomAt(e.clientX, e.clientY, 2.5, true);
+          } else if (scale > 1) resetZoom();
+          else dialog?.close();
+        } else if (scale === 1 && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          show(index + (dx < 0 ? 1 : -1));
+        }
+      };
+      dialog?.addEventListener('pointerup', (e) => endPointer(e, false));
+      dialog?.addEventListener('pointercancel', (e) => endPointer(e, true));
+      dialog?.addEventListener(
+        'wheel',
+        (e) => {
+          e.preventDefault();
+          zoomAt(e.clientX, e.clientY, scale * Math.exp(-e.deltaY * 0.002));
+        },
+        { passive: false },
+      );
+      // Stop iOS Safari from zooming the whole page instead of the image.
+      dialog?.addEventListener('gesturestart', (e) => e.preventDefault());
+      dialog?.addEventListener('keydown', (e) => {
+        const cx = window.innerWidth / 2;
+        const cy = window.innerHeight / 2;
+        if (e.key === '+' || e.key === '=') zoomAt(cx, cy, scale * 1.5, true);
+        if (e.key === '-') zoomAt(cx, cy, scale / 1.5, true);
+        if (e.key === '0') resetZoom();
       });
       root.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowLeft') show(index - 1);
         if (e.key === 'ArrowRight') show(index + 1);
         if (e.key === 'Enter' && e.target === root) openLightbox();
       });
-      dialog?.addEventListener('close', () => root.focus({ preventScroll: true }));
+      dialog?.addEventListener('close', () => {
+        pointers.clear();
+        resetZoom(false);
+        root.focus({ preventScroll: true });
+      });
     });
   }
 </script>
