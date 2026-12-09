@@ -4,7 +4,7 @@ export type SocialIconName = 'substack' | 'linkedin' | 'instagram' | 'mail';
 export const site = {
   name: 'Natalie Cummings',
   // Short descriptors shown on the home page.
-  roles: ['Writer', 'Maker'],
+  roles: ['Passion Project by London Sperry', 'The Night Manager by John le Carre'],
   headline: 'When I\'m not holding down the fort in corporate America, I like to write, craft, & travel.',
   description: 'Personal website of Natalie Cummings: information about my novels & a second home for my blog posts.',
   email: 'hello@example.com',
