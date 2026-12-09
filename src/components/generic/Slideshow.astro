@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 
 interface Props {
   images: ImageMetadata[];
+  /** Image descriptions for screen readers (not shown on the page). */
   captions?: string[];
   label?: string;
 }
@@ -23,8 +24,7 @@ const { images, captions = [], label = 'Project image' } = Astro.props;
   <div class='flex items-center justify-between gap-4 border-t-[3px] border-black p-4'>
     <button type='button' class='prev brutal-nav' aria-label='Previous image'>&larr;</button>
     <div class='flex-1 text-center'>
-      <p class='caption poppins'>{captions[0] ?? ''}</p>
-      <div class='dots flex justify-center mt-1'>
+      <div class='dots flex justify-center'>
         {images.map((_, i) => <button type='button' class='dot' aria-label={`Go to image ${i + 1}`} data-index={i} data-active={i === 0 ? 'true' : 'false'} />)}
       </div>
     </div>
@@ -32,12 +32,10 @@ const { images, captions = [], label = 'Project image' } = Astro.props;
   </div>
   <dialog class='lightbox' aria-label='Full-screen image viewer'>
     <img class='lightbox-img' alt='' draggable='false' />
-    <p class='lightbox-caption poppins'></p>
     <button type='button' class='lightbox-close brutal-nav' aria-label='Close full screen'>&times;</button>
     <button type='button' class='lightbox-prev brutal-nav' aria-label='Previous image'>&larr;</button>
     <button type='button' class='lightbox-next brutal-nav' aria-label='Next image'>&rarr;</button>
   </dialog>
-  <script type='application/json' class='captions' set:html={JSON.stringify(captions).replace(/</g, '\\u003c')} />
 </div>
 
 <style>
@@ -99,19 +97,7 @@ const { images, captions = [], label = 'Project image' } = Astro.props;
   }
   .lightbox-img.zoomed { cursor: grab; }
   .lightbox-img.animate { transition: transform 0.2s ease-out; }
-  .lightbox-close, .lightbox-prev, .lightbox-next, .lightbox-caption { z-index: 1; }
-  .lightbox-caption {
-    position: absolute;
-    bottom: 1rem;
-    left: 50%;
-    transform: translateX(-50%);
-    max-width: calc(100vw - 10rem);
-    padding: 0.25rem 0.75rem;
-    background: white;
-    border: 2px solid black;
-    text-align: center;
-  }
-  .lightbox-caption:empty { display: none; }
+  .lightbox-close, .lightbox-prev, .lightbox-next { z-index: 1; }
   .lightbox-close { position: absolute; top: 1rem; right: 1rem; }
   .lightbox-prev, .lightbox-next { position: absolute; bottom: 1rem; }
   .lightbox-prev { left: 1rem; }
@@ -125,8 +111,6 @@ const { images, captions = [], label = 'Project image' } = Astro.props;
     document.querySelectorAll<HTMLElement>('.slideshow').forEach((root) => {
       const slides = [...root.querySelectorAll<HTMLElement>('.slide')];
       const dots = [...root.querySelectorAll<HTMLElement>('.dot')];
-      const caption = root.querySelector<HTMLElement>('.caption');
-      const captions: string[] = JSON.parse(root.querySelector('.captions')?.textContent || '[]');
       let index = 0;
       const show = (i: number) => {
         index = (i + slides.length) % slides.length;
@@ -135,19 +119,16 @@ const { images, captions = [], label = 'Project image' } = Astro.props;
           s.setAttribute('aria-hidden', String(n !== index));
         });
         dots.forEach((d, n) => (d.dataset.active = String(n === index)));
-        if (caption) caption.textContent = captions[index] ?? '';
         if (dialog?.open) fillLightbox();
       };
       // Full-screen viewer
       const dialog = root.querySelector<HTMLDialogElement>('.lightbox');
       const bigImg = root.querySelector<HTMLImageElement>('.lightbox-img');
-      const bigCaption = root.querySelector<HTMLElement>('.lightbox-caption');
       const fillLightbox = () => {
         const img = slides[index]?.querySelector('img');
         if (!img || !bigImg) return;
         bigImg.src = img.currentSrc || img.src;
         bigImg.alt = img.alt;
-        if (bigCaption) bigCaption.textContent = captions[index] ?? '';
         resetZoom(false);
       };
       // Zoom and pan inside the viewer

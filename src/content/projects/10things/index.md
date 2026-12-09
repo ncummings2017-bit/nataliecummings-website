@@ -1,10 +1,11 @@
 ---
-# The folder name (project-one) is the page address: /projects/project-one/
+# The folder name (10things) is the page address: /projects/10things/
 title: Can you fall in love with a place you're about to leave?
 year: 2026
 # Short summary shown on the project's card.
 summary: A straight-laced American accountant and a spontaneous Danish tattoo artist spend a month exploring Copenhagen together.
-# Captions for the slideshow, matched to the images in this folder in file-name order.
+# Image descriptions for screen readers (not shown on the page), matched to the images
+# in this folder in file-name order.
 captions:
   - Genre & word count
   - The Pitch

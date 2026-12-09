@@ -16,12 +16,13 @@ const { title, year, summary, captions, chapterButton } = project.data;
 const { Content } = await render(project);
 const images = projectImages(project.id);
 const chapter = await getChapter(project.id);
+const showAllLink = (await getProjects()).length > 1;
 ---
 
 <Layout title={title} description={summary || `${title}, a project by ${site.name}.`} pageTitle='Projects'>
   <main class='bg-blue-theme p-6 flex-1'>
     <div class='max-w-5xl mx-auto flex flex-col gap-10'>
-      <a href={url('projects/')} class='poppins text-sm hover:underline'>&larr; All projects</a>
+      {showAllLink && <a href={url('projects/')} class='poppins text-sm hover:underline'>&larr; All projects</a>}
       <Card color='white'>
         <div class='p-2 flex flex-col gap-4'>
           <div class='flex flex-wrap justify-between items-baseline gap-2'>

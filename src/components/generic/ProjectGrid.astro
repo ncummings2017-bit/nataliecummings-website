@@ -4,14 +4,17 @@ import type { Project } from '@utils/projects';
 
 interface Props {
   projects: Project[];
+  /** Columns on wide screens. */
+  columns?: 1 | 2 | 3;
 }
 
-const { projects } = Astro.props;
+const { projects, columns = 3 } = Astro.props;
+const grid = { 1: 'lg:grid-cols-1', 2: 'md:grid-cols-2 lg:grid-cols-2', 3: 'md:grid-cols-2 lg:grid-cols-3' }[columns];
 ---
 
 {
   projects.length > 0 ? (
-    <div class='grid md:grid-cols-2 lg:grid-cols-3 gap-8'>
+    <div class:list={['grid gap-8', grid]}>
       {projects.map((project) => (
         <div class='[&>div]:h-full'>
           <ProjectCard project={project} />

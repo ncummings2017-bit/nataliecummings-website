@@ -12,6 +12,15 @@ import { url } from '@utils/url';
 
 const posts = (await getBlogPosts()).slice(0, 3);
 const projects = await getProjects();
+const homeProjects = projects.slice(0, 3);
+// On wide screens, Blogs sits beside Projects when there are fewer than 3 projects.
+const sideBySide = homeProjects.length > 0 && homeProjects.length < 3;
+const projectCols = (sideBySide ? homeProjects.length : 3) as 1 | 2 | 3;
+const layout = {
+  1: { wrap: 'lg:grid-cols-3', projects: 'lg:col-span-1', blogs: 'lg:col-span-2' },
+  2: { wrap: 'lg:grid-cols-3', projects: 'lg:col-span-2', blogs: 'lg:col-span-1' },
+  3: { wrap: '', projects: '', blogs: '' },
+}[projectCols]!;
 ---
 
 <Layout title='Home' pageTitle={`${site.name} | Home`} description={site.description}>
@@ -80,14 +89,16 @@ const projects = await getProjects();
       </div>
     </section>
 
-    <section id='projects' class='mt-12'>
-      <SectionHeader title='Projects' href={url('projects/')} linkText='All projects' />
-      <ProjectGrid projects={projects.slice(0, 3)} />
-    </section>
+    <div class:list={['grid gap-x-8 mt-12 mb-8', layout.wrap]}>
+      <section id='projects' class={layout.projects}>
+        <SectionHeader title='Projects' href={projects.length > 1 ? url('projects/') : undefined} linkText='All projects' />
+        <ProjectGrid projects={homeProjects} columns={projectCols} />
+      </section>
 
-    <section id='blogs' class='mt-16 mb-8'>
-      <SectionHeader title='Blogs' href={url('blogs/')} linkText='All blogs' />
-      <BlogList posts={posts} />
-    </section>
+      <section id='blogs' class:list={['mt-16', sideBySide && 'lg:mt-0', layout.blogs]}>
+        <SectionHeader title='Blogs' href={url('blogs/')} linkText='All blogs' />
+        <BlogList posts={posts} columns={(sideBySide ? 3 - projectCols : 3) as 1 | 2 | 3} />
+      </section>
+    </div>
   </main>
 </Layout>

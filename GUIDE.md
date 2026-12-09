@@ -55,7 +55,7 @@ A third-party host is only worth it for very large collections (thousands of pho
 
 ### Where they go
 
-| Slideshow | Folder | Captions |
+| Slideshow | Folder | Image descriptions |
 |---|---|---|
 | A project | That project's folder, e.g. `src/content/projects/project-one/` | `captions` in that folder's `index.md` |
 | About page | `src/assets/about/` | `aboutCaptions` in `src/data/site.ts` |
@@ -65,7 +65,7 @@ A third-party host is only worth it for very large collections (thousands of pho
 1. On GitHub, open the repo and go to the folder (e.g. `src/content/projects/project-one/`).
 2. Click **Add file → Upload files**, drag your photos in, and click **Commit changes**.
 3. Delete the placeholders: open each `01-placeholder.svg`, `02-…`, `03-…` file, click **⋯ → Delete file**, and commit.
-4. Update the captions (see the table above). Captions match the images in order: the first caption goes with the first image, and so on.
+4. Update the image descriptions (see the table above). They aren't shown on the page; screen readers read them aloud to visitors who can't see the images, so describe what's in each picture. They match the images in order: the first description goes with the first image, and so on.
 
 ### Tips
 

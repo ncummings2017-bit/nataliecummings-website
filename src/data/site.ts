@@ -18,7 +18,8 @@ export const site = {
     '3. I have snorkeled with wild seals',
     'Answer is on the last page of the slideshow below :)',
   ],
-  // Optional captions for the About page slideshow (images live in src/assets/about/).
+  // Optional image descriptions for screen readers (not shown on the page) for the About
+  // page slideshow (images live in src/assets/about/).
   aboutCaptions: ['College', 'Travel', 'Crafts', 'Art', 'Truths'],
   interests: ['Travel', 'Baking', 'Crochet', 'Painting', 'Music'],
   socials: [

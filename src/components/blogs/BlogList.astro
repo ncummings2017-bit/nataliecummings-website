@@ -6,16 +6,19 @@ import BlogCard from './BlogCard.astro';
 
 interface Props {
   posts: BlogPost[];
+  /** Columns on wide screens. Below 3, only one row is shown there so it lines up beside Projects. */
+  columns?: 1 | 2 | 3;
 }
 
-const { posts } = Astro.props;
+const { posts, columns = 3 } = Astro.props;
+const grid = { 1: 'lg:grid-cols-1', 2: 'md:grid-cols-2 lg:grid-cols-2', 3: 'md:grid-cols-2 lg:grid-cols-3' }[columns];
 ---
 
 {
   posts.length > 0 ? (
-    <ul class='grid md:grid-cols-2 lg:grid-cols-3 gap-8'>
-      {posts.map((post) => (
-        <li class='[&>div]:h-full'>
+    <ul class:list={['grid gap-8', grid]}>
+      {posts.map((post, i) => (
+        <li class:list={['[&>div]:h-full', columns < 3 && i >= columns && 'lg:hidden']}>
           <BlogCard post={post} />
         </li>
       ))}
