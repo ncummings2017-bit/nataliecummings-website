@@ -17,7 +17,7 @@ export const getStaticPaths = (async () => {
     (await getProjects()).map(async (project) => {
       const chapter = await getChapter(project.id);
       if (!chapter) return [];
-      const parts = (chapter.body ?? '').split(/^[ \t]*\[page break\][ \t]*$/im).filter((part) => part.trim());
+      const parts = (chapter.body ?? '').split(/^[ \t]*`?\[page break\]`?[ \t]*$/im).filter((part) => part.trim());
       const pages = parts.length ? parts : [''];
       const html = await Promise.all(pages.map(async (part) => (await markdown.render(part)).code));
       return html.map((body, i) => ({
