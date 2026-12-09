@@ -11,7 +11,7 @@ export const site = {
   // Blog posts on the site are pulled from this Substack's RSS feed at build time.
   substack: 'https://monthlie.substack.com',
   bio: [
-    'Nice to meet you!  I\'m Natalie.  I write stories about falling in love, because more often than not, I think loving others is kind of the whole point.',
+    'I\'m Natalie.  I write stories about falling in love, because more often than not, I think loving others is kind of the whole point.',
     'Two truths and a lie:',
     '1. I competed in the National Spelling Bee',
     '2. I practiced gymnastics for 10 years',
