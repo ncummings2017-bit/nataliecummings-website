@@ -19,7 +19,7 @@ export const site = {
     'Answer is on the last page of the slideshow below :)',
   ],
   // Optional captions for the About page slideshow (images live in src/assets/about/).
-  aboutCaptions: ['Placeholder image 1', 'Placeholder image 2', 'Placeholder image 3'],
+  aboutCaptions: ['College', 'Travel', 'Crafts', 'Art', 'Truths'],
   interests: ['Travel', 'Baking', 'Crochet', 'Painting', 'Music'],
   socials: [
     { name: 'Substack', url: 'https://monthlie.substack.com', icon: 'substack' },
