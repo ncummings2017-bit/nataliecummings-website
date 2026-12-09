@@ -1,6 +1,6 @@
 ---
 # The folder name (project-one) is the page address: /projects/project-one/
-title: Check out my project!
+title: Can you fall in love with a place you're about to leave?
 year: 2026
 # Short summary shown on the project's card.
 summary: A straight-laced American accountant and a spontaneous Danish tattoo artist spend a month exploring Copenhagen together.
