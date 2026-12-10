@@ -20,7 +20,7 @@ export const site = {
   ],
   // Optional image descriptions for screen readers (not shown on the page) for the About
   // page slideshow (images live in src/assets/about/).
-  aboutCaptions: ['College', 'Travel', 'Crafts', 'Art', 'Truths'],
+  aboutCaptions: ['About Me', 'College', 'Travel', 'Crafts', 'Art', 'Truths'],
   interests: ['Travel', 'Baking', 'Crochet', 'Painting', 'Music'],
   socials: [
     { name: 'Substack', url: 'https://monthlie.substack.com', icon: 'substack' },
