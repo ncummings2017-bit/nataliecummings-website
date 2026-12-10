@@ -106,7 +106,7 @@ The block between the two `---` lines at the top sets the title and subtitle. Ev
 | `- item` on each line | A bulleted list |
 | `[page break]` on its own line | Starts a new page, with Previous/Next buttons and "Page 2 of 5" |
 
-Page 1 is at `/projects/<project>/chapter/`, page 2 at `/projects/<project>/chapter/2/`, and so on. With no page breaks, the chapter is one scrolling page.
+Type it exactly as `[page break]` (square brackets, no other characters), on a line by itself. Page 1 is at `/projects/<project>/chapter/`, page 2 at `/projects/<project>/chapter/2/`, and so on. With no page breaks, the chapter is one scrolling page.
 
 The pages are **unlisted**: they aren't in the menu, the sitemap, or search results. They aren't private, though; anyone with the link can read them.
 
