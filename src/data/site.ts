@@ -7,7 +7,7 @@ export const site = {
   roles: ['Passion Project by London Sperry', 'The Night Manager by John le Carre'],
   headline: 'When I\'m not holding down the fort in corporate America, I like to write, craft, & travel.',
   description: 'Personal website of Natalie Cummings: information about my novels & a second home for my blog posts.',
-  email: 'hello@example.com',
+  email: 'nataliecummingsauthor@gmail.com',
   // Blog posts on the site are pulled from this Substack's RSS feed at build time.
   substack: 'https://monthlie.substack.com',
   bio: [
