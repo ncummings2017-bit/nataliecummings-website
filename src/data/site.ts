@@ -24,6 +24,6 @@ export const site = {
   interests: ['Travel', 'Baking', 'Crochet', 'Painting', 'Music'],
   socials: [
     { name: 'Substack', url: 'https://monthlie.substack.com', icon: 'substack' },
-    { name: 'Instagram', url: 'https://instagram.com/your-handle', icon: 'instagram' },
+    { name: 'Instagram', url: 'https://instagram.com/nataliecummingsauthor', icon: 'instagram' },
   ] as Array<{ name: string; url: string; icon: SocialIconName }>,
 };
