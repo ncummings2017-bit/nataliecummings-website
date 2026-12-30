@@ -4,7 +4,8 @@ export type SocialIconName = 'substack' | 'linkedin' | 'instagram' | 'mail';
 export const site = {
   name: 'Natalie Cummings',
   // Short descriptors shown on the home page.
-  roles: ['Passion Project by London Sperry', 'The Night Manager by John le Carre'],
+  roles: ['Passion Project by London Sperry', 'Slow Burn by Ali Rosen'],
+  books: ['Most Ardently Yours by Freya Sampson', 'Small Things like These by Claire Keegan'],
   headline: 'When I\'m not holding down the fort in corporate America, I like to write, craft, & travel.',
   description: 'Personal website of Natalie Cummings: information about my novels & a second home for my blog posts.',
   email: 'nataliecummingsauthor@gmail.com',

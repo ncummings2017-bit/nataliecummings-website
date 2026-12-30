@@ -55,6 +55,18 @@ const layout = {
             }
           </ul>
         </Card>
+        <Card color='rgb(147 197 253)'>
+          <h2 class='text-2xl md:text-4xl mb-6 dm-serif'>Just finished</h2>
+          <ul class='flex gap-4 flex-wrap'>
+            {
+              site.books.map((book) => (
+                <li class='sanchez text-lg'>
+                  <Pill>{book}</Pill>
+                </li>
+              ))
+            }
+          </ul>
+        </Card>
         <Card color='rgb(216 180 254)'>
           <h2 class='text-2xl md:text-4xl mb-6 dm-serif'>Find me on</h2>
           <ul class='flex gap-6 flex-wrap'>
